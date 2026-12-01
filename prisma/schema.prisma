@@ -20,6 +20,12 @@ enum ContentType {
   PRODUCT
 }
 
+enum ContentSector {
+  MARKETING
+  IT
+  FULLSTACK
+}
+
 enum MessageRole {
   USER
   ASSISTANT
@@ -97,6 +103,8 @@ model ContentItem {
   id              String                  @id @default(cuid())
   externalId      String?
   type            ContentType
+  sector          ContentSector?
+  isDemo          Boolean                 @default(false)
   title           String
   summary         String?
   destinationUrl  String
@@ -108,6 +116,8 @@ model ContentItem {
 
   @@unique([source, externalId])
   @@index([type, publishedAt])
+  @@index([sector, publishedAt])
+  @@index([isDemo, sector])
 }
 
 model AnalyticsEvent {
