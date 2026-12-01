@@ -24,7 +24,7 @@ function tag(xml: string, name: string) {
   return match ? decodeXml(match[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).slice(0, 900) : "";
 }
 function parseItems(xml: string) {
-  return [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)</item>/gi)].slice(0, 12).map((match) => {
+  return [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].slice(0, 12).map((match) => {
     const item = match[1];
     const title = tag(item, "title");
     const link = tag(item, "link");
