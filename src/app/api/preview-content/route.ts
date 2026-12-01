@@ -23,7 +23,7 @@ function decodeXml(value: string) {
 
 function tag(xml: string, name: string) {
   const match = xml.match(new RegExp("<" + name + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + name + ">", "i"));
-  return match ? decodeXml(match[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).slice(0, 900) : "";
+  return match ? decodeXml(match[1]).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 900) : "";
 }
 
 function parseItems(xml: string, feed: (typeof feeds)[number]) {
