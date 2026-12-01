@@ -46,6 +46,8 @@ describe('RecommendationService', () => {
       id: 'content-1',
       externalId: null,
       type: 'ARTICLE' as const,
+      sector: null,
+      isDemo: false,
       title: 'Python Async Deep Dive',
       summary: null,
       destinationUrl: 'https://notodoescodigo.com/python-async',
