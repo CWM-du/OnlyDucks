@@ -2,24 +2,26 @@ import { expect, test } from '@playwright/test';
 
 test('explore filters articles by Marketing, IT and Fullstack', async ({ page }) => {
   await page.goto('/explore');
-  const cards = page.locator('.content-article-card');
+  const marketing = 'Marketing de contenidos: cómo construir una estrategia útil';
+  const it = 'Ciberseguridad: principios básicos para proteger aplicaciones web';
+  const fullstack = 'Fullstack moderno: cómo separar responsabilidades entre frontend y backend';
 
-  await expect(page.getByRole('heading', { name: 'Marketing de contenidos: cómo construir una estrategia útil' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: marketing, exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: 'Marketing' }).click();
-  await expect(cards).toContainText('Marketing de contenidos: cómo construir una estrategia útil');
-  await expect(cards).not.toContainText('Ciberseguridad: principios básicos para proteger aplicaciones web');
-  await expect(cards).not.toContainText('Fullstack moderno: cómo separar responsabilidades entre frontend y backend');
+  await expect(page.getByRole('heading', { name: marketing, exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: it, exact: true })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: fullstack, exact: true })).toHaveCount(0);
 
   await page.getByRole('button', { name: 'IT', exact: true }).click();
-  await expect(cards).toContainText('Ciberseguridad: principios básicos para proteger aplicaciones web');
-  await expect(cards).not.toContainText('Marketing de contenidos: cómo construir una estrategia útil');
-  await expect(cards).not.toContainText('Fullstack moderno: cómo separar responsabilidades entre frontend y backend');
+  await expect(page.getByRole('heading', { name: it, exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: marketing, exact: true })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: fullstack, exact: true })).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Fullstack' }).click();
-  await expect(cards).toContainText('Fullstack moderno: cómo separar responsabilidades entre frontend y backend');
-  await expect(cards).not.toContainText('Marketing de contenidos: cómo construir una estrategia útil');
-  await expect(cards).not.toContainText('Ciberseguridad: principios básicos para proteger aplicaciones web');
+  await expect(page.getByRole('heading', { name: fullstack, exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: marketing, exact: true })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: it, exact: true })).toHaveCount(0);
 });
 
 test('explore keeps mock articles visible when RSS sources fail', async ({ page }) => {
