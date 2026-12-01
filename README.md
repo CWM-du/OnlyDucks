@@ -1,6 +1,18 @@
 # OnlyDucks
 
-OnlyDucks is a web application for AI-assisted developer learning and opportunity discovery, designed to complement notodoescodigo.com.
+OnlyDucks is a professional learning and discovery community designed to complement notodoescodigo.com. It brings career development, practical learning and professional opportunities together in one place.
+
+## About the product
+
+The experience is organised around three areas:
+
+- **Community** — a professional space for discovering people, ideas and career-related conversations.
+- **Explore** — a discovery area for articles, projects and professionals.
+- **Learn** — a focused learning hub with four expert Ducks: job interviews, salary and working conditions, contracts, and employment law.
+
+Each Duck has an individual profile and a conversation interface prepared for a future connection to Oscar's service. The current conversation experience is a frontend demonstration: it does not call a live AI API, persist messages or provide legal advice. The employment-law and contract content must be aligned with the jurisdiction confirmed by the client.
+
+The interface includes Spanish (default), English, French, Italian and German language options. Final agent imagery and approved content can be substituted as they are supplied.
 
 ## Delivery model
 
@@ -11,9 +23,9 @@ This repository preparation does not deploy to or modify the production server. 
 ## MVP scope
 
 - Shared authentication integration (provider-specific implementation must be confirmed).
-- Three configurable AI mentor profiles using Oscar API.
+- Four frontend expert Duck profiles; live Oscar API integration remains pending.
 - One active mentor session per user.
-- Feed for articles, job offers, and products.
+- Feed for articles, job offers, and products; approved live source integration remains pending.
 - Outbound referral tracking and analytics events.
 
 ## Requirements
@@ -43,7 +55,7 @@ The application can run without external integrations, but API routes/adapters m
 - `npm run test` — unit tests
 - `npm run build` — production build
 - `npm run start` — production Node.js server
-- `npm run db:generate` — generate Prisma client
+- `npm run db:generate` — generate the Prisma client
 - `npm run db:deploy` — apply committed migrations in a deployment
 
 ## Handover

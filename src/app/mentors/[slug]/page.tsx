@@ -11,7 +11,7 @@ const profiles = {
   entrevistas: { key: "interview" as const, image: "/ducks/interview.svg", about: "Practica entrevistas técnicas y conductuales, estructura respuestas y prepara ejemplos de experiencia." },
   salario: { key: "salary" as const, image: "/ducks/salary.svg", about: "Prepara negociaciones, compara componentes salariales y organiza preguntas sobre condiciones." },
   contratos: { key: "contracts" as const, image: "/ducks/contracts.svg", about: "Identifica conceptos contractuales, cláusulas y preguntas que conviene aclarar antes de firmar." },
-  "derecho-laboral": { key: "labor" as const, image: "/ducks/labor.svg", about: "Consulta conceptos generales sobre derechos, obligaciones y relaciones laborales." },
+  "derecho-laboral": { key: "labor" as const, image: "/ducks/contract.png.png", about: "Consulta conceptos generales sobre derechos, obligaciones y relaciones laborales." },
 };
 
 export default function MentorDetailPage() {
