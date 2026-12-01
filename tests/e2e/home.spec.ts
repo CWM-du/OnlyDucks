@@ -10,6 +10,7 @@ test('homepage presents the three-column professional feed', async ({ page }) =>
 
 test('theme preference is shared across routes and persists after reload', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('button', { name: 'Skip tour' }).click();
   await page.getByRole('button', { name: 'Cambiar al tema oscuro' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.getByRole('link', { name: 'Abrir mi perfil' }).click();
@@ -88,6 +89,7 @@ test('capture deployed preview at mobile, tablet and desktop sizes in both theme
       const visualPage = await page.context().newPage();
       await visualPage.addInitScript((selectedTheme) => {
         window.localStorage.setItem('onlyducks-theme', selectedTheme);
+        window.localStorage.setItem('onlyducks:first-visit-tour:v1', 'completed');
       }, theme);
       await visualPage.setViewportSize({ width, height: 900 });
       await visualPage.goto('/');
