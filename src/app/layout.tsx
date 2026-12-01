@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import './feed-layout.css';
+import './visual-refresh.css';
 import { ThemeProvider } from '../components/theme-provider';
 import { LocaleProvider } from '../components/locale-provider';
 
