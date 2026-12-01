@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useOnlyDucksTheme } from '../components/theme-provider';
 import Link from 'next/link';
 import { FirstVisitTour } from '../components/first-visit-tour';
+import { useLocale, type Locale } from '../components/locale-provider';
 
 const navigation = [
   { icon: '⌂', label: 'Inicio', href: '/', active: true },
@@ -29,6 +30,7 @@ const jobs = [
 
 export default function HomePage() {
   const { theme, toggleTheme } = useOnlyDucksTheme();
+  const { locale, setLocale, t } = useLocale();
   const [profileName, setProfileName] = useState('Tu perfil');
   const [profileAvatar, setProfileAvatar] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
@@ -70,8 +72,8 @@ export default function HomePage() {
         <p className="od-home-eyebrow">TU SIGUIENTE PASO EMPIEZA AQUÍ</p>
         <h1 id="home-intro-title">Aprende, practica y <span>avanza</span> en tu carrera.</h1>
         <p>OnlyDucks conecta orientación de expertos, aprendizaje práctico y oportunidades profesionales para ayudarte a convertir tus objetivos en pasos concretos.</p>
-        <div className="od-home-actions"><Link className="od-home-primary" href="/welcome">Descubre cómo funciona <span aria-hidden="true">→</span></Link><FirstVisitTour /></div>
-        <div className="od-home-pillars"><article><strong>01 · Aprende</strong><span>Encuentra el enfoque y la orientación que necesitas.</span></article><article><strong>02 · Practica</strong><span>Organiza objetivos y convierte ideas en proyectos.</span></article><article><strong>03 · Conecta</strong><span>Explora recursos y oportunidades para tu siguiente paso.</span></article></div>
+        <div className="od-home-actions"><Link className="od-home-primary" href="/explore">Explorar la comunidad <span aria-hidden="true">→</span></Link><FirstVisitTour /></div>
+        <div className="od-home-pillars"><article><strong>01 · {t("learn")}</strong><span>Encuentra el enfoque y la orientación que necesitas.</span></article><article><strong>02 · Practica</strong><span>Organiza objetivos y convierte ideas en proyectos.</span></article><article><strong>03 · Conecta</strong><span>Explora recursos y oportunidades para tu siguiente paso.</span></article></div>
       </section>
       <div className="od-layout">
         <aside className="od-left" aria-label="Menú lateral">
