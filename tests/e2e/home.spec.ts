@@ -10,6 +10,7 @@ test('homepage presents the three-column professional feed', async ({ page }) =>
 
 test('theme preference is shared across routes and persists after reload', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('button', { name: 'Skip tour' }).click();
   await page.getByRole('button', { name: 'Cambiar al tema oscuro' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.getByRole('link', { name: 'Abrir mi perfil' }).click();
