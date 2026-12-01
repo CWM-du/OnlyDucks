@@ -89,10 +89,10 @@ test('capture deployed preview at mobile, tablet and desktop sizes in both theme
       const visualPage = await page.context().newPage();
       await visualPage.addInitScript((selectedTheme) => {
         window.localStorage.setItem('onlyducks-theme', selectedTheme);
+        window.localStorage.setItem('onlyducks:first-visit-tour:v1', 'completed');
       }, theme);
       await visualPage.setViewportSize({ width, height: 900 });
       await visualPage.goto('/');
-      await visualPage.getByRole('button', { name: 'Skip tour' }).click();
       await expect(visualPage.getByRole('heading', { name: 'Tu feed profesional' })).toBeVisible();
       await expect(visualPage.locator('html')).toHaveAttribute('data-theme', theme);
       const joinColor = await visualPage.locator('.od-join').evaluate((element) => getComputedStyle(element).color);
