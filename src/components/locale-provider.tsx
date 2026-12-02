@@ -1,5 +1,7 @@
 "use client";
 
+import { Children, cloneElement, isValidElement, type ReactNode } from "react";
+
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 export type Locale = "es" | "en" | "fr" | "it" | "de";
@@ -35,4 +37,128 @@ export function useLocale() {
   const value = useContext(LocaleContext);
   if (!value) throw new Error("useLocale must be used within LocaleProvider");
   return value;
+}
+
+
+/**
+ * Translates static UI copy throughout route content while leaving user-generated
+ * text, article headlines and external source content untouched unless explicitly
+ * included in this interface dictionary.
+ */
+const interfaceCopy: Record<string, readonly [string, string, string, string, string]> = {
+  "Skip to main content": ["Saltar al contenido principal", "Skip to main content", "Aller au contenu principal", "Vai al contenuto principale", "Zum Hauptinhalt springen"],
+  "Welcome to OnlyDucks": ["Te damos la bienvenida a OnlyDucks", "Welcome to OnlyDucks", "Bienvenue sur OnlyDucks", "Benvenuto su OnlyDucks", "Willkommen bei OnlyDucks"],
+  "Take the tour": ["Ver el recorrido", "Take the tour", "Suivre la visite", "Fai il tour", "Tour starten"],
+  "FIRST STEPS": ["PRIMEROS PASOS", "FIRST STEPS", "PREMIERS PAS", "PRIMI PASSI", "ERSTE SCHRITTE"],
+  "Skip tour": ["Saltar recorrido", "Skip tour", "Passer la visite", "Salta il tour", "Tour überspringen"],
+  "Back": ["Atrás", "Back", "Retour", "Indietro", "Zurück"],
+  "Next": ["Siguiente", "Next", "Suivant", "Avanti", "Weiter"],
+  "Finish": ["Finalizar", "Finish", "Terminer", "Fine", "Fertig"],
+  "Understand the OnlyDucks journey": ["Comprende el recorrido de OnlyDucks", "Understand the OnlyDucks journey", "Comprendre le parcours OnlyDucks", "Scopri il percorso OnlyDucks", "Die OnlyDucks-Reise verstehen"],
+  "See how learning, practice and opportunity connect.": ["Descubre cómo se conectan aprendizaje, práctica y oportunidades.", "See how learning, practice and opportunity connect.", "Découvrez comment apprentissage, pratique et opportunités s'articulent.", "Scopri come si collegano apprendimento, pratica e opportunità.", "Erfahre, wie Lernen, Praxis und Chancen zusammenhängen."],
+  "Choose a learning style": ["Elige un estilo de aprendizaje", "Choose a learning style", "Choisir un style d'apprentissage", "Scegli uno stile di apprendimento", "Wähle einen Lernstil"],
+  "Compare mentor approaches and find one that suits your question.": ["Compara los enfoques de los mentores y encuentra el que mejor responda a tu pregunta.", "Compare mentor approaches and find one that suits your question.", "Comparez les approches des mentors et trouvez celle qui correspond à votre question.", "Confronta gli approcci dei mentor e trova quello adatto alla tua domanda.", "Vergleiche die Ansätze der Mentorinnen und Mentoren und finde den passenden für deine Frage."],
+  "Create your developer snapshot": ["Crea tu perfil de desarrollador", "Create your developer snapshot", "Créez votre profil de développeur", "Crea il tuo profilo da sviluppatore", "Erstelle dein Entwicklerprofil"],
+  "Capture your interests and the direction you want to explore.": ["Define tus intereses y el camino que quieres explorar.", "Capture your interests and the direction you want to explore.", "Présentez vos centres d'intérêt et la direction que vous souhaitez explorer.", "Descrivi i tuoi interessi e la direzione che vuoi esplorare.", "Halte deine Interessen und die Richtung fest, die du erkunden möchtest."],
+  "Choose a first milestone": ["Elige tu primer hito", "Choose a first milestone", "Choisissez une première étape", "Scegli il primo traguardo", "Wähle einen ersten Meilenstein"],
+  "Turn a broad goal into a small, practical next step.": ["Convierte un objetivo amplio en un siguiente paso concreto.", "Turn a broad goal into a small, practical next step.", "Transformez un objectif général en une prochaine étape concrète.", "Trasforma un obiettivo ampio in un piccolo passo pratico.", "Mach aus einem großen Ziel einen kleinen, konkreten nächsten Schritt."],
+  "Review the journey": ["Revisar el recorrido", "Review the journey", "Voir le parcours", "Rivedi il percorso", "Reise ansehen"],
+  "Explore mentors": ["Explorar mentores", "Explore mentors", "Découvrir les mentors", "Esplora i mentor", "Mentorinnen und Mentoren entdecken"],
+  "Build your profile": ["Crear tu perfil", "Build your profile", "Créer votre profil", "Crea il tuo profilo", "Profil erstellen"],
+  "Open your roadmap": ["Abrir tu hoja de ruta", "Open your roadmap", "Ouvrir votre feuille de route", "Apri la roadmap", "Roadmap öffnen"],
+  "YOUR FIRST STEPS": ["TUS PRIMEROS PASOS", "YOUR FIRST STEPS", "VOS PREMIERS PAS", "I TUOI PRIMI PASSI", "DEINE ERSTEN SCHRITTE"],
+  "Welcome to a more": ["Te damos la bienvenida a un recorrido de desarrollo", "Welcome to a more", "Bienvenue dans un parcours de développement", "Benvenuto in un percorso di crescita", "Willkommen auf einer stärker vernetzten"],
+  "connected": ["conectado", "connected", "connecté", "connesso", "vernetzten"],
+  "developer journey.": ["profesional.", "developer journey.", "de développeur.", "da sviluppatore.", "Entwicklerreise."],
+  "YOUR STARTING CHECKLIST": ["TU LISTA INICIAL", "YOUR STARTING CHECKLIST", "VOTRE LISTE DE DÉPART", "LA TUA CHECKLIST INIZIALE", "DEINE START-CHECKLISTE"],
+  "Make this space yours.": ["Haz tuyo este espacio.", "Make this space yours.", "Faites de cet espace le vôtre.", "Rendi questo spazio tuo.", "Gestalte diesen Bereich nach deinen Wünschen."],
+  "What is live in this preview?": ["¿Qué está activo en esta vista previa?", "What is live in this preview?", "Qu'est-ce qui est actif dans cet aperçu ?", "Cosa è attivo in questa anteprima?", "Was ist in dieser Vorschau aktiv?"],
+  "Build your foundations": ["Construye tus bases", "Build your foundations", "Construisez vos bases", "Costruisci le basi", "Schaffe deine Grundlagen"],
+  "Choose a core skill and make the fundamentals feel familiar.": ["Elige una habilidad clave y afianza sus fundamentos.", "Choose a core skill and make the fundamentals feel familiar.", "Choisissez une compétence clé et maîtrisez-en les bases.", "Scegli una competenza fondamentale e consolida le basi.", "Wähle eine Kernkompetenz und festige die Grundlagen."],
+  "Practise with intention": ["Practica con intención", "Practise with intention", "Pratiquez avec intention", "Esercitati con intenzione", "Übe mit klarem Ziel"],
+  "Demonstrate your skills": ["Demuestra tus habilidades", "Demonstrate your skills", "Mettez vos compétences en pratique", "Dimostra le tue competenze", "Zeige deine Fähigkeiten"],
+  "Connect to opportunities": ["Conecta con oportunidades", "Connect to opportunities", "Saisissez des opportunités", "Collegati alle opportunità", "Nutze neue Chancen"],
+  "A PATH YOU CAN SHAPE": ["UN CAMINO QUE PUEDES DISEÑAR", "A PATH YOU CAN SHAPE", "UN PARCOURS À FAÇONNER", "UN PERCORSO DA MODELLARE", "EIN WEG, DEN DU GESTALTEN KANNST"],
+  "Make progress": ["Avanza y haz tu progreso", "Make progress", "Faites des progrès", "Fai progressi", "Mach Fortschritte"],
+  "visible.": ["visible.", "visible.", "visibles.", "visibili.", "sichtbar."],
+  "YOUR CHECKLIST": ["TU LISTA", "YOUR CHECKLIST", "VOTRE LISTE", "LA TUA CHECKLIST", "DEINE CHECKLISTE"],
+  "Keep the loop going.": ["Mantén el impulso.", "Keep the loop going.", "Gardez le rythme.", "Continua così.", "Bleib dran."],
+  "Explore learning styles": ["Explorar estilos de aprendizaje", "Explore learning styles", "Découvrir les styles d'apprentissage", "Esplora gli stili di apprendimento", "Lernstile entdecken"],
+  "A safe place to": ["Un espacio seguro para", "A safe place to", "Un espace sûr pour", "Uno spazio sicuro per", "Ein sicherer Ort, um"],
+  "connect the pieces.": ["conectar las piezas.", "connect the pieces.", "relier les éléments.", "collegare i componenti.", "die Bausteine zu verbinden."],
+  "Preview boundary": ["Límites de la vista previa", "Preview boundary", "Limites de l'aperçu", "Limiti dell'anteprima", "Grenzen der Vorschau"],
+  "Replacement point": ["Punto de sustitución", "Replacement point", "Point de remplacement", "Punto di sostituzione", "Austauschpunkt"],
+  "Local demo": ["Demo local", "Local demo", "Démo locale", "Demo locale", "Lokale Demo"],
+  "Not connected": ["Sin conexión", "Not connected", "Non connecté", "Non collegato", "Nicht verbunden"],
+  "Open agent workspace": ["Abrir el espacio del agente", "Open agent workspace", "Ouvrir l'espace de l'agent", "Apri lo spazio dell'agente", "Agentenbereich öffnen"],
+  "Try the agent preview": ["Probar la vista previa del agente", "Try the agent preview", "Essayer l'aperçu de l'agent", "Prova l'anteprima dell'agente", "Agentenvorschau testen"],
+  "View the learning roadmap": ["Ver la hoja de ruta de aprendizaje", "View the learning roadmap", "Voir la feuille de route d'apprentissage", "Visualizza la roadmap di apprendimento", "Lern-Roadmap ansehen"],
+  "DISCOVER WHAT'S NEXT": ["DESCUBRE LO QUE VIENE", "DISCOVER WHAT'S NEXT", "DÉCOUVREZ LA SUITE", "SCOPRI COSA TI ASPETTA", "ENTDECKE, WAS ALS NÄCHSTES KOMMT"],
+  "Opportunity": ["Oportunidades", "Opportunity", "Opportunités", "Opportunità", "Chancen"],
+  "feed.": ["feed.", "feed.", "fil.", "feed.", "Feed."],
+  "Content integration pending": ["Integración de contenido pendiente", "Content integration pending", "Intégration du contenu en attente", "Integrazione dei contenuti in sospeso", "Inhaltsintegration ausstehend"],
+  "Your feed is being connected.": ["Estamos conectando tu feed.", "Your feed is being connected.", "Votre fil est en cours de connexion.", "Stiamo collegando il tuo feed.", "Dein Feed wird verbunden."],
+  "EXPLORE BY TYPE": ["EXPLORA POR TIPO", "EXPLORE BY TYPE", "EXPLORER PAR TYPE", "ESPLORA PER TIPO", "NACH TYP ENTDECKEN"],
+  "What are you looking for?": ["¿Qué estás buscando?", "What are you looking for?", "Que recherchez-vous ?", "Che cosa stai cercando?", "Wonach suchst du?"],
+  "Coming when source is connected": ["Disponible cuando se conecte la fuente", "Coming when source is connected", "Disponible une fois la source connectée", "Disponibile quando la fonte sarà collegata", "Verfügbar, sobald die Quelle verbunden ist"],
+  "Explore Ducky Mentors": ["Explorar los Patos expertos", "Explore Ducky Mentors", "Découvrir les canards mentors", "Esplora le Anatre mentor", "Ducky-Mentorinnen und -Mentoren entdecken"],
+  "Back to overview": ["Volver al resumen", "Back to overview", "Retour à l'aperçu", "Torna alla panoramica", "Zurück zur Übersicht"],
+  "OnlyDucks inicio": ["Inicio de OnlyDucks", "OnlyDucks home", "Accueil OnlyDucks", "Home OnlyDucks", "OnlyDucks-Startseite"],
+  "Cambiar al tema oscuro": ["Cambiar al tema oscuro", "Switch to dark theme", "Passer au thème sombre", "Passa al tema scuro", "Zum dunklen Design wechseln"],
+  "Cambiar al tema claro": ["Cambiar al tema claro", "Switch to light theme", "Passer au thème clair", "Passa al tema chiaro", "Zum hellen Design wechseln"],
+  "Modo oscuro": ["Modo oscuro", "Dark mode", "Mode sombre", "Modalità scura", "Dunkler Modus"],
+  "Modo claro": ["Modo claro", "Light mode", "Mode clair", "Modalità chiara", "Heller Modus"],
+  "Entrar": ["Entrar", "Sign in", "Connexion", "Accedi", "Anmelden"],
+  "Crear cuenta": ["Crear cuenta", "Create account", "Créer un compte", "Crea account", "Konto erstellen"],
+  "TU SIGUIENTE PASO EMPIEZA AQUÍ": ["TU SIGUIENTE PASO EMPIEZA AQUÍ", "YOUR NEXT STEP STARTS HERE", "VOTRE PROCHAINE ÉTAPE COMMENCE ICI", "IL TUO PROSSIMO PASSO INIZIA QUI", "DEIN NÄCHSTER SCHRITT BEGINNT HIER"],
+  "Aprende, practica y": ["Aprende, practica y", "Learn, practise and", "Apprenez, pratiquez et", "Impara, esercitati e", "Lerne, übe und"],
+  "avanza": ["avanza", "move forward", "progressez", "fai progressi", "komm voran"],
+  "en tu carrera.": ["en tu carrera.", "in your career.", "dans votre carrière.", "nella tua carriera.", "in deiner Karriere."],
+  "Explorar la comunidad": ["Explorar la comunidad", "Explore the community", "Explorer la communauté", "Esplora la community", "Community entdecken"],
+  "Encuentra el enfoque y la orientación que necesitas.": ["Encuentra el enfoque y la orientación que necesitas.", "Find the focus and guidance you need.", "Trouvez l'approche et les conseils dont vous avez besoin.", "Trova l'approccio e la guida di cui hai bisogno.", "Finde den passenden Fokus und die Unterstützung, die du brauchst."],
+  "Organiza objetivos y convierte ideas en proyectos.": ["Organiza objetivos y convierte ideas en proyectos.", "Organise goals and turn ideas into projects.", "Organisez vos objectifs et transformez vos idées en projets.", "Organizza gli obiettivi e trasforma le idee in progetti.", "Setze Ziele und verwandle Ideen in Projekte."],
+  "Explora recursos y oportunidades para tu siguiente paso.": ["Explora recursos y oportunidades para tu siguiente paso.", "Explore resources and opportunities for your next step.", "Explorez des ressources et des opportunités pour la suite.", "Esplora risorse e opportunità per il tuo prossimo passo.", "Entdecke Ressourcen und Chancen für deinen nächsten Schritt."],
+  "Tu feed profesional": ["Tu feed profesional", "Your professional feed", "Votre fil professionnel", "Il tuo feed professionale", "Dein beruflicher Feed"],
+  "Aprende siguiendo a expertos que sí hablan tu idioma.": ["Aprende siguiendo a expertos que sí hablan tu idioma.", "Learn from experts who speak your language.", "Apprenez auprès d'experts qui parlent votre langue.", "Impara con esperti che parlano la tua lingua.", "Lerne von Expertinnen und Experten, die deine Sprache sprechen."],
+  "Contenido, herramientas y consultas especializadas en un solo lugar.": ["Contenido, herramientas y consultas especializadas en un solo lugar.", "Content, tools and specialist guidance in one place.", "Contenus, outils et conseils spécialisés au même endroit.", "Contenuti, strumenti e consulenze specialistiche in un unico posto.", "Inhalte, Tools und fachkundige Beratung an einem Ort."],
+  "Personaliza tu espacio": ["Personaliza tu espacio", "Personalise your space", "Personnalisez votre espace", "Personalizza il tuo spazio", "Gestalte deinen Bereich"],
+  "Ver →": ["Ver →", "View →", "Voir →", "Visualizza →", "Ansehen →"],
+  "Más consultas IA, rutas avanzadas y herramientas para impulsar tu carrera.": ["Más consultas IA, rutas avanzadas y herramientas para impulsar tu carrera.", "More AI consultations, advanced paths and tools to move your career forward.", "Plus de consultations IA, de parcours avancés et d'outils pour faire évoluer votre carrière.", "Più consulenze IA, percorsi avanzati e strumenti per far crescere la tua carriera.", "Mehr KI-Beratungen, vertiefte Lernpfade und Tools für deine Karriere."],
+  "Descubrir ventajas →": ["Descubrir ventajas →", "Discover benefits →", "Découvrir les avantages →", "Scopri i vantaggi →", "Vorteile entdecken →"],
+  "Ideas, conocimiento y oportunidades seleccionadas para ti.": ["Ideas, conocimiento y oportunidades seleccionadas para ti.", "Ideas, knowledge and opportunities selected for you.", "Des idées, des connaissances et des opportunités sélectionnées pour vous.", "Idee, conoscenze e opportunità selezionate per te.", "Ideen, Wissen und ausgewählte Chancen für dich."],
+  "Para ti": ["Para ti", "For you", "Pour vous", "Per te", "Für dich"],
+  "Comparte una idea o pregunta a la comunidad…": ["Comparte una idea o pregunta a la comunidad…", "Share an idea or ask the community…", "Partagez une idée ou posez une question à la communauté…", "Condividi un'idea o fai una domanda alla community…", "Teile eine Idee oder frage die Community…"],
+  "Publicación": ["Publicación", "Post", "Publication", "Post", "Beitrag"],
+  "Recurso": ["Recurso", "Resource", "Ressource", "Risorsa", "Ressource"],
+  "Preguntar a la IA": ["Preguntar a la IA", "Ask AI", "Demander à l'IA", "Chiedi all'IA", "KI fragen"],
+  "Compositor de vista previa · La publicación aún no está conectada": ["Compositor de vista previa · La publicación aún no está conectada", "Preview composer · Publishing is not connected yet", "Éditeur d'aperçu · La publication n'est pas encore connectée", "Editor di anteprima · La pubblicazione non è ancora collegata", "Vorschau-Editor · Veröffentlichen ist noch nicht verbunden"],
+  "Contenido destacado · Ejemplo de preview": ["Contenido destacado · Ejemplo de preview", "Featured content · Preview example", "Contenu à la une · Exemple d'aperçu", "Contenuto in evidenza · Esempio di anteprima", "Hervorgehobener Inhalt · Vorschau-Beispiel"],
+  "Contenido de muestra para la preview": ["Contenido de muestra para la preview", "Sample content for preview", "Contenu d'exemple pour l'aperçu", "Contenuto di esempio per l'anteprima", "Beispielinhalt für die Vorschau"],
+  "Lectura · 3 min": ["Lectura · 3 min", "3 min read", "Lecture · 3 min", "Lettura · 3 min", "Lesezeit · 3 Min."],
+  "Me interesa": ["Me interesa", "Like", "J'aime", "Mi interessa", "Gefällt mir"],
+  "Comentar": ["Comentar", "Comment", "Commenter", "Commenta", "Kommentieren"],
+  "Compartir": ["Compartir", "Share", "Partager", "Condividi", "Teilen"],
+  "Contenido de demostración. No constituye asesoramiento profesional.": ["Contenido de demostración. No constituye asesoramiento profesional.", "Demo content. It is not professional advice.", "Contenu de démonstration. Ne constitue pas un conseil professionnel.", "Contenuto dimostrativo. Non costituisce consulenza professionale.", "Demo-Inhalt. Keine professionelle Beratung."],
+};
+function translateInterfaceString(value: string, locale: Locale): string {
+  const trimmed = value.trim();
+  const entry = interfaceCopy[trimmed];
+  if (!entry) return value;
+  const translated = entry[["es", "en", "fr", "it", "de"].indexOf(locale)];
+  return value.replace(trimmed, translated);
+}
+function translateTree(node: ReactNode, locale: Locale): ReactNode {
+  if (typeof node === "string") return translateInterfaceString(node, locale);
+  if (Array.isArray(node)) return node.map((child) => translateTree(child, locale));
+  if (!isValidElement(node)) return node;
+  const props = { ...node.props } as Record<string, unknown>;
+  for (const key of ["aria-label", "aria-description", "aria-valuetext", "alt", "placeholder", "title"]) {
+    if (typeof props[key] === "string") props[key] = translateInterfaceString(props[key] as string, locale);
+  }
+  if (props.children !== undefined) props.children = translateTree(props.children as ReactNode, locale);
+  return cloneElement(node, props);
+}
+export function LocalizedContent({ children }: { children: ReactNode }) {
+  const { locale } = useLocale();
+  return <>{translateTree(children, locale)}</>;
 }
