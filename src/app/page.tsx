@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { useOnlyDucksTheme } from '../components/theme-provider';
 import Link from 'next/link';
 import { FirstVisitTour } from '../components/first-visit-tour';
-import { useLocale, type Locale } from '../components/locale-provider';
+import { useLocale } from '../components/locale-provider';
+import { LocaleFlagPicker } from '../components/site-header';
 
 const navigation = [
   { icon: '⌂', label: 'Inicio', href: '/', active: true },
@@ -60,6 +61,7 @@ export default function HomePage() {
           <Link className="active" href="/">Inicio</Link><Link href="/welcome">Empieza aquí</Link><Link href="/mentors">Mentores</Link><Link href="/agent">Agente</Link><Link href="/sandbox">Sandbox</Link><Link href="/roadmap">Roadmap</Link><Link href="/profile">Perfil</Link><Link href="/feed">Oportunidades</Link>
         </nav>
         <div className="od-top-actions">
+          <LocaleFlagPicker />
           <button className="od-theme-toggle" type="button" onClick={toggleTheme} aria-label={theme === 'light' ? 'Cambiar al tema oscuro' : 'Cambiar al tema claro'}>
             <span aria-hidden="true">{theme === 'light' ? '☾' : '☀'}</span>
             {theme === 'light' ? 'Modo oscuro' : 'Modo claro'}
