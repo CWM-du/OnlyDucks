@@ -120,3 +120,14 @@
 .learn-page .page-intro h1 {
   color:#fff;
 }
+
+
+/* Slightly tighten the scale of page-level headings across the site. */
+h1 {
+  font-size: 0.96em;
+}
+
+/* The Learn page heading must remain high-contrast in dark mode. */
+:root[data-theme="dark"] .learn-page .page-intro h1 {
+  color: #fff;
+}
