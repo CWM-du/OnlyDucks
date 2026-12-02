@@ -26,7 +26,7 @@ jobs:
     env:
       DATABASE_URL: postgresql://ci:ci@localhost:5432/onlyducks
       TEST_DATABASE_URL: postgresql://ci:ci@localhost:5432/onlyducks
-      PLAYWRIGHT_BASE_URL: https://only-ducks-git-feat-language-sel-1f3145-trindadeproduction-9727.vercel.app
+      PLAYWRIGHT_BASE_URL: https://only-ducks-git-feat-duck-visual-assets-trindadeproduction-9727.vercel.app
       EXPECTED_PREVIEW_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
       VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
     steps:
