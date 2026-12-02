@@ -46,7 +46,7 @@ export default function HomePage() {
       if (!saved) return;
       const profile = JSON.parse(saved) as { displayName?: unknown; avatarDataUrl?: unknown };
       if (typeof profile.displayName === 'string' && profile.displayName.trim()) setProfileName(profile.displayName.trim());
-      if (typeof profile.avatarDataUrl === 'string' && profile.avatarDataUrl.startsWith('data:image/')) setProfileAvatar(profile.avatarDataUrl);
+      if (typeof profile.avatarDataUrl === 'string' && (profile.avatarDataUrl.startsWith('data:image/') || profile.avatarDataUrl === '/Ducks/profile-user-photo-sample/duckydev_profile.png')) setProfileAvatar(profile.avatarDataUrl);
     } catch {
       // Keep the default profile placeholder when local data is unavailable.
     }
