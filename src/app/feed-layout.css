@@ -250,3 +250,10 @@
     padding:7px 22px 7px 8px;
   }
 }
+
+
+/* The homepage has intentionally scrollable inner navigation; clip only
+   accidental page-level overflow on narrow viewports. */
+@media(max-width:720px) {
+  .od-social { overflow-x: clip; }
+}
