@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useOnlyDucksTheme } from '../components/theme-provider';
 import Link from 'next/link';
+import Image from 'next/image';
 import { FirstVisitTour } from '../components/first-visit-tour';
 import { useLocale } from '../components/locale-provider';
 import { LocaleFlagPicker } from '../components/site-header';
@@ -55,7 +56,7 @@ export default function HomePage() {
     <main className={`od-social ${theme === 'dark' ? 'od-theme-dark' : 'od-theme-light'}`}>
       <header className="od-topbar">
         <Link className="od-brand" href="/" aria-label="OnlyDucks inicio">
-          <span className="od-brand-mark">o</span><span>Only<em>Ducks</em></span>
+          <Image className="od-brand-image" src="/favicon.svg" alt="" width={34} height={34} /><span>Only<em>Ducks</em></span>
         </Link>
         <nav className="od-topnav" aria-label="Navegación principal">
           <Link className="active" href="/">Inicio</Link><Link href="/welcome">Empieza aquí</Link><Link href="/mentors">Mentores</Link><Link href="/agent">Agente</Link><Link href="/sandbox">Sandbox</Link><Link href="/roadmap">Roadmap</Link><Link href="/profile">Perfil</Link><Link href="/feed">Oportunidades</Link>
