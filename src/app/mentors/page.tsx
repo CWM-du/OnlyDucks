@@ -15,6 +15,12 @@ export default function MentorsPage() {
       <main className="app-shell">
       <SiteHeader active="/mentors" status="Preview" />
       <section id="page-content" tabIndex={-1} className="page-intro" aria-labelledby="page-title"><p className="eyebrow"><span className="eyebrow-line" /> YOUR LEARNING COMPANIONS</p><div className="intro-title-row"><div><h1 id="page-title">Meet your <span className="heading-accent">mentors.</span></h1><p className="hero-copy">Compare three learning approaches and choose the kind of guidance that fits your challenge.</p></div><span className="availability-pill"><span className="status-dot status-dot-muted" /> Conversation service pending</span></div></section>
+      <section className="mentor-portrait-strip" aria-label="Mentor team">
+        <div className="mentor-portrait-item"><img src="/Ducks/mentors/ADM_H_02.png" alt="Administration mentor portrait" /><span>Administration</span></div>
+        <div className="mentor-portrait-item"><img src="/Ducks/mentors/CYB_H_02.png" alt="Cybersecurity mentor portrait" /><span>Cybersecurity</span></div>
+        <div className="mentor-portrait-item"><img src="/Ducks/mentors/MKT_H_02.png" alt="Marketing mentor portrait" /><span>Marketing</span></div>
+        <div className="mentor-portrait-item"><img src="/Ducks/mentors/SYS_H_02.png" alt="Systems mentor portrait" /><span>Systems</span></div>
+      </section>
       <section className="mentor-notice" role="note"><span className="notice-icon" aria-hidden="true">i</span><p><strong>Concept profiles only.</strong> These descriptions and example prompts are product previews, not live AI agents. Conversations remain unavailable until the Oscar API and authenticated session service are ready.</p></section>
       <section className="section-block mentor-section" aria-labelledby="mentors-heading"><div className="section-heading"><div><p className="eyebrow">COMPARE APPROACHES</p><h2 id="mentors-heading">Three ways to make progress.</h2></div><span className="section-note">3 profile concepts</span></div>
         <div className="mentor-grid">{mentorProfiles.map((mentor) => <article className="mentor-card mentor-directory-card" key={mentor.slug}>
