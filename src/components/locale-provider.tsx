@@ -139,6 +139,7 @@ const interfaceCopy: Record<string, readonly [string, string, string, string, st
   "Comentar": ["Comentar", "Comment", "Commenter", "Commenta", "Kommentieren"],
   "Compartir": ["Compartir", "Share", "Partager", "Condividi", "Teilen"],
 
+  "Cambiar idioma": ["Cambiar idioma", "Change language", "Changer de langue", "Cambia lingua", "Sprache ändern"],
   "Inicio": ["Inicio", "Home", "Accueil", "Home", "Startseite"],
   "Empieza aquí": ["Empieza aquí", "Start here", "Commencer ici", "Inizia qui", "Hier starten"],
   "Mentores": ["Mentores", "Mentors", "Mentors", "Mentor", "Mentoren"],
