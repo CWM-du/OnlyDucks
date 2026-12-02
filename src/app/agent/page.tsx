@@ -4,6 +4,7 @@ import { SiteHeader } from '../../components/site-header';
 import { SiteFooter } from '../../components/site-footer';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { demoAgentAdapter } from '../../lib/agent/demo-adapter';
@@ -83,7 +84,7 @@ export default function AgentPage() {
             <div className="section-heading"><div><p className="eyebrow">YOUR EXPERT DUCKS</p><h2 id="agent-specialists-title">Choose a specialist.</h2></div><span className="section-note">Preview profiles</span></div>
             <div className="agent-specialist-grid">
               {specialistDucks.map((duck) => <article className="agent-specialist-card" key={duck.title}>
-                <img src={duck.image} alt={duck.alt} loading="lazy" />
+                <Image src={duck.image} alt={duck.alt} width={68} height={68} loading="lazy" />
                 <div><h3>{duck.title}</h3><p>{duck.description}</p></div>
               </article>)}
             </div>
@@ -92,7 +93,7 @@ export default function AgentPage() {
           <div className="agent-workspace">
             <section className="agent-chat-panel" aria-labelledby="agent-chat-title">
               <div className="agent-panel-heading">
-                <div className="agent-avatar"><img src="/Ducks/agents/interviewer.png" alt="" /></div>
+                <div className="agent-avatar"><Image src="/Ducks/agents/interviewer.png" alt="" width={48} height={48} /></div>
                 <div><h2 id="agent-chat-title">OnlyDucks Agent</h2><p>Planning assistant · Demo mode</p></div>
                 <span className="agent-live-indicator">Preview</span>
               </div>
