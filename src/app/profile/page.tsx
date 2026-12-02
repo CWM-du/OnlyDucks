@@ -10,7 +10,6 @@ type Profile = { displayName: string; role: string; level: string; interests: st
 const emptyProfile: Profile = { displayName: '', role: '', level: 'Exploring', interests: '', goal: '', bio: '', avatarDataUrl: '' };
 const storageKey = 'onlyducks:developer-profile:v1';
 const experienceLevels = ['Exploring', 'Beginner', 'Intermediate', 'Advanced', 'Experienced professional'];
-const demoAvatarSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" rx="128" fill="#dcebe7"/><path d="M37 256c8-54 42-82 91-82s83 28 91 82" fill="#315c59"/><path d="M75 111c0-49 22-76 57-76 38 0 57 29 57 76v28H75z" fill="#263c43"/><ellipse cx="128" cy="119" rx="55" ry="66" fill="#c98763"/><path d="M73 105c2-48 24-70 58-70 29 0 50 18 55 54-19-4-34-18-43-31-16 20-40 34-70 38" fill="#263c43"/><circle cx="108" cy="120" r="4" fill="#263238"/><circle cx="148" cy="120" r="4" fill="#263238"/><path d="M116 146q12 9 24 0" fill="none" stroke="#8e4f43" stroke-width="4" stroke-linecap="round"/><path d="M93 185q35 24 70 0" fill="none" stroke="#f0c7a8" stroke-width="8" stroke-linecap="round"/></svg>`;
 const demoProfile: Profile = {
   displayName: 'Alex Rivera',
   role: 'Frontend Developer',
@@ -18,7 +17,7 @@ const demoProfile: Profile = {
   interests: 'React, TypeScript, UX, accessibility',
   goal: 'Build and ship a full-stack portfolio project',
   bio: 'Curious developer based in Barcelona. I enjoy turning complex ideas into useful, accessible products.',
-  avatarDataUrl: `data:image/svg+xml,${encodeURIComponent(demoAvatarSvg)}`,
+  avatarDataUrl: '/Ducks/profile-user-photo-sample/duckydev_profile.png',
 };
 
 function readProfile(value: string | null): Profile {
@@ -39,7 +38,7 @@ function readProfile(value: string | null): Profile {
       interests: readText('interests', 180),
       goal: readText('goal', 120),
       bio: readText('bio', 360),
-      avatarDataUrl: typeof candidate.avatarDataUrl === 'string' && candidate.avatarDataUrl.startsWith('data:image/') && candidate.avatarDataUrl.length <= 1_500_000 ? candidate.avatarDataUrl : '',
+      avatarDataUrl: typeof candidate.avatarDataUrl === 'string' && (candidate.avatarDataUrl.startsWith('data:image/') || candidate.avatarDataUrl === '/Ducks/profile-user-photo-sample/duckydev_profile.png') && candidate.avatarDataUrl.length <= 1_500_000 ? candidate.avatarDataUrl : '',
     };
   } catch {
     return emptyProfile;
