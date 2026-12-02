@@ -156,7 +156,6 @@ const interfaceCopy: Record<string, readonly [string, string, string, string, st
   "The five moments to show": ["Los cinco momentos que mostrar", "The five moments to show", "Les cinq étapes à présenter", "I cinque momenti da mostrare", "Die fünf Stationen zum Vorführen"],
   "Explore the working interface": ["Explora la interfaz funcional", "Explore the working interface", "Explorez l'interface fonctionnelle", "Esplora l'interfaccia funzionante", "Erkunde die funktionsfähige Oberfläche"],
   "START THE WALKTHROUGH": ["EMPEZAR EL RECORRIDO", "START THE WALKTHROUGH", "COMMENCER LA VISITE", "INIZIA IL TOUR", "RUNDGANG STARTEN"],
-  "Open agent workspace": ["Abrir el espacio del agente", "Open agent workspace", "Ouvrir l'espace de l'agent", "Apri lo spazio dell'agente", "Agentenbereich öffnen"],
   "Review integration status": ["Revisar el estado de las integraciones", "Review integration status", "Vérifier l'état des intégrations", "Controlla lo stato delle integrazioni", "Integrationsstatus prüfen"],
   "Start onboarding": ["Empezar la bienvenida", "Start onboarding", "Commencer l'intégration", "Inizia l'onboarding", "Onboarding starten"],
   "View opportunities": ["Ver oportunidades", "View opportunities", "Voir les opportunités", "Visualizza le opportunità", "Chancen ansehen"],
@@ -191,7 +190,6 @@ const interfaceCopy: Record<string, readonly [string, string, string, string, st
   "View feed preview": ["Ver vista previa del feed", "View feed preview", "Voir l'aperçu du fil", "Visualizza anteprima del feed", "Feed-Vorschau ansehen"],
   "Open sandbox": ["Abrir sandbox", "Open sandbox", "Ouvrir le bac à sable", "Apri sandbox", "Sandbox öffnen"],
   "Explored": ["Explorado", "Explored", "Exploré", "Esplorato", "Erkundet"],
-  "YOUR EXPERT DUCKS": ["TUS PATOS EXPERTOS", "YOUR EXPERT DUCKS", "VOS CANARDS EXPERTS", "LE TUE ANATRE ESPERTE", "DEINE EXPERTEN-ENTEN"],
   "COMPARE APPROACHES": ["COMPARA ENFOQUES", "COMPARE APPROACHES", "COMPARER LES APPROCHES", "CONFRONTA GLI APPROCCI", "ANSÄTZE VERGLEICHEN"],
   "Three ways to make progress.": ["Tres formas de avanzar.", "Three ways to make progress.", "Trois façons de progresser.", "Tre modi per progredire.", "Drei Wege, um voranzukommen."],
   "Best for": ["Ideal para", "Best for", "Idéal pour", "Ideale per", "Am besten geeignet für"],
@@ -205,7 +203,6 @@ const interfaceCopy: Record<string, readonly [string, string, string, string, st
   "Volver a Aprender": ["Volver a Aprender", "Back to Learn", "Retour à Apprendre", "Torna a Impara", "Zurück zu Lernen"],
   "PATO EXPERTO · PREVIEW": ["PATO EXPERTO · VISTA PREVIA", "EXPERT DUCK · PREVIEW", "CANARD EXPERT · APERÇU", "ANATRA ESPERTA · ANTEPRIMA", "EXPERTEN-ENTE · VORSCHAU"],
   "No se envían mensajes a ningún servicio.": ["No se envían mensajes a ningún servicio.", "Messages are not sent to any service.", "Aucun message n'est envoyé à un service.", "I messaggi non vengono inviati ad alcun servizio.", "Nachrichten werden an keinen Dienst gesendet."],
-  "A PATH YOU CAN SHAPE": ["UN CAMINO QUE PUEDES DISEÑAR", "A PATH YOU CAN SHAPE", "UN PARCOURS À FAÇONNER", "UN PERCORSO DA MODELLARE", "EIN WEG, DEN DU GESTALTEN KANNST"],
   "A flexible learning path from foundations to opportunities. Use it as a guide, not a deadline.": ["Una ruta de aprendizaje flexible, desde los fundamentos hasta las oportunidades. Úsala como guía, no como fecha límite.", "A flexible learning path from foundations to opportunities. Use it as a guide, not a deadline.", "Un parcours d'apprentissage flexible, des bases aux opportunités. Utilisez-le comme guide, pas comme échéance.", "Un percorso di apprendimento flessibile, dalle basi alle opportunità. Usalo come guida, non come scadenza.", "Ein flexibler Lernpfad von den Grundlagen bis zu neuen Chancen. Nutze ihn als Orientierung, nicht als Frist."],
   "Start small": ["Empieza poco a poco", "Start small", "Commencez modestement", "Inizia in piccolo", "Fang klein an"],
   "Keep a steady rhythm": ["Mantén un ritmo constante", "Keep a steady rhythm", "Gardez un rythme régulier", "Mantieni un ritmo costante", "Halte einen gleichmäßigen Rhythmus"],
@@ -244,7 +241,7 @@ function translateTree(node: ReactNode, locale: Locale): ReactNode {
     if (typeof props[key] === "string") props[key] = translateInterfaceString(props[key] as string, locale);
   }
   if (props.children !== undefined) props.children = translateTree(props.children as ReactNode, locale);
-  return cloneElement(node, props);
+  return cloneElement(node, props as never);
 }
 export function LocalizedContent({ children }: { children: ReactNode }) {
   const { locale } = useLocale();
