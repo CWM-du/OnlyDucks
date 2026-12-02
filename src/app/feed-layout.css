@@ -208,3 +208,45 @@
   opacity: 1 !important;
   text-shadow: none;
 }
+
+
+/* Mobile header: preserve the language and theme controls without pushing
+   the page wider than the viewport. The full account actions remain on tablet
+   and desktop; the primary create-account action stays visible on phones. */
+@media(max-width:720px) {
+  .od-social,
+  .od-social .od-topbar,
+  .od-social .od-top-actions {
+    min-width:0;
+    max-width:100%;
+  }
+  .od-social .od-topbar {
+    justify-content:space-between;
+    gap:10px;
+  }
+  .od-social .od-top-actions {
+    flex:0 1 auto;
+    gap:6px;
+  }
+  .od-social .od-top-actions .od-login {
+    display:none;
+  }
+  .od-social .od-top-actions .od-theme-toggle {
+    flex:0 0 auto;
+    gap:0;
+    padding:7px 8px;
+    font-size:0;
+  }
+  .od-social .od-top-actions .od-theme-toggle span {
+    font-size:1rem;
+  }
+  .od-social .od-top-actions .od-join {
+    flex:0 0 auto;
+    padding:7px 9px;
+    white-space:nowrap;
+  }
+  .od-social .locale-picker select {
+    max-width:76px;
+    padding:7px 22px 7px 8px;
+  }
+}
