@@ -72,6 +72,7 @@ export default function HomePage() {
         </div>
       </header>
       <section className="od-home-intro" aria-labelledby="home-intro-title">
+        <Image className="od-home-mascot" src="/Ducks/icons_for_webpage/Glossy Duck IT Mascot Sticker Set.png" alt="Colección de iconos de patos de OnlyDucks" width={120} height={120} priority />
         <p className="od-home-eyebrow">TU SIGUIENTE PASO EMPIEZA AQUÍ</p>
         <h1 id="home-intro-title">Aprende, practica y <span>avanza</span> en tu carrera.</h1>
         <p>OnlyDucks conecta orientación de expertos, aprendizaje práctico y oportunidades profesionales para ayudarte a convertir tus objetivos en pasos concretos.</p>
