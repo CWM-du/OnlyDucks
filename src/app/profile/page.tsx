@@ -10,6 +10,15 @@ type Profile = { displayName: string; role: string; level: string; interests: st
 const emptyProfile: Profile = { displayName: '', role: '', level: 'Exploring', interests: '', goal: '', bio: '', avatarDataUrl: '' };
 const storageKey = 'onlyducks:developer-profile:v1';
 const experienceLevels = ['Exploring', 'Beginner', 'Intermediate', 'Advanced', 'Experienced professional'];
+const demoProfile: Profile = {
+  displayName: 'Alex Rivera',
+  role: 'Frontend Developer',
+  level: 'Intermediate',
+  interests: 'React, TypeScript, UX, accessibility',
+  goal: 'Build and ship a full-stack portfolio project',
+  bio: 'Curious developer based in Barcelona. I enjoy turning complex ideas into useful, accessible products.',
+  avatarDataUrl: '/Ducks/profile-user-photo-sample/duckydev_profile.png',
+};
 
 function readProfile(value: string | null): Profile {
   if (!value) return emptyProfile;
@@ -29,7 +38,7 @@ function readProfile(value: string | null): Profile {
       interests: readText('interests', 180),
       goal: readText('goal', 120),
       bio: readText('bio', 360),
-      avatarDataUrl: typeof candidate.avatarDataUrl === 'string' && candidate.avatarDataUrl.startsWith('data:image/') && candidate.avatarDataUrl.length <= 1_500_000 ? candidate.avatarDataUrl : '',
+      avatarDataUrl: typeof candidate.avatarDataUrl === 'string' && (candidate.avatarDataUrl.startsWith('data:image/') || candidate.avatarDataUrl === '/Ducks/profile-user-photo-sample/duckydev_profile.png') && candidate.avatarDataUrl.length <= 1_500_000 ? candidate.avatarDataUrl : '',
     };
   } catch {
     return emptyProfile;
@@ -50,6 +59,11 @@ export default function ProfilePage() {
     }
     setReady(true);
   }, []);
+
+  function loadDemoProfile() {
+    setProfile(demoProfile);
+    setSaveStatus('unsaved');
+  }
 
   function update(field: keyof Profile, value: string) {
     setProfile((current) => ({ ...current, [field]: value }));
@@ -128,7 +142,7 @@ export default function ProfilePage() {
           <input id="goal" className="form-control" value={profile.goal} onChange={(e) => update('goal', e.target.value)} maxLength={120} placeholder="e.g. Ship my first full-stack project" />
           <label className="field-label" htmlFor="bio">A little about you</label>
           <textarea id="bio" className="form-control form-textarea" value={profile.bio} onChange={(e) => update('bio', e.target.value)} maxLength={360} rows={4} placeholder="What motivates you to build and learn?" />
-          <div className="form-actions"><button className="button button-primary" type="submit" disabled={!ready}>Save on this device</button><button className="button button-secondary" type="button" onClick={clearProfile}>Clear profile</button></div>
+          <div className="form-actions"><button className="button button-primary" type="submit" disabled={!ready}>Save on this device</button><button className="button button-secondary" type="button" onClick={loadDemoProfile}>Load demo user</button><button className="button button-secondary" type="button" onClick={clearProfile}>Clear profile</button></div>
           <p className="form-feedback" id="profile-form-status" role="status" aria-live="polite" aria-atomic="true">{saveStatus === 'storage-unavailable' ? 'Browser storage is unavailable. Profile changes remain only while this page is open and will be lost when you leave or refresh.' : saveStatus === 'save-error' ? 'Could not save your profile in this browser. Check available storage and try again.' : saveStatus === 'clear-error' ? 'The form was cleared, but saved data could not be removed from this browser.' : saveStatus === 'cleared' ? 'Profile and avatar cleared from this browser.' : saveStatus === 'saved' ? 'Profile and avatar saved in this browser.' : 'Changes are not saved until you choose Save.'}</p>
         </form>
 
