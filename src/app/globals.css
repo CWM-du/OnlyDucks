@@ -986,3 +986,9 @@ body:has(.od-social) .od-global-theme-toggle { display:none; }
 :root[data-theme="light"] .agent-specialist-card p { color:#687f93; }
 @media(max-width:850px) { .agent-specialist-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:620px) { .mentor-portrait-strip { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .mentor-portrait-item { flex-direction:column; align-items:flex-start; } .agent-specialist-grid { grid-template-columns:1fr; } }
+
+
+.od-brand-image { display:block; flex:none; width:34px; height:34px; border-radius:11px; }
+.od-home-intro { position:relative; padding-right:160px; }
+.od-home-mascot { position:absolute; top:22px; right:26px; display:block; width:120px; height:120px; object-fit:contain; }
+@media(max-width:720px) { .od-home-intro { padding-right:18px; } .od-home-mascot { position:static; width:76px; height:76px; margin:0 0 12px auto; } }
