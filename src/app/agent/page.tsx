@@ -4,10 +4,18 @@ import { SiteHeader } from '../../components/site-header';
 import { SiteFooter } from '../../components/site-footer';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { demoAgentAdapter } from '../../lib/agent/demo-adapter';
 import type { AgentBlueprint, AgentMode } from '../../lib/agent/types';
+
+const specialistDucks = [
+  { title: 'Job interviews', description: 'Practise answers and prepare for interviews.', image: '/Ducks/agents/interviewer.png', alt: 'Interview preparation duck' },
+  { title: 'Salary', description: 'Explore compensation and negotiation questions.', image: '/Ducks/agents/salary.png', alt: 'Salary specialist duck' },
+  { title: 'Contracts', description: 'Understand contract topics and key terms.', image: '/Ducks/agents/contract.png', alt: 'Contracts specialist duck' },
+  { title: 'Labour law', description: 'Explore workplace rights and labour-law questions.', image: '/Ducks/agents/contract.png', alt: 'Labour law specialist duck' },
+];
 
 const examples = [
   'Help me prepare for a junior frontend interview',
@@ -72,10 +80,20 @@ export default function AgentPage() {
             </div>
           </div>
 
+          <section className="agent-specialists" aria-labelledby="agent-specialists-title">
+            <div className="section-heading"><div><p className="eyebrow">YOUR EXPERT DUCKS</p><h2 id="agent-specialists-title">Choose a specialist.</h2></div><span className="section-note">Preview profiles</span></div>
+            <div className="agent-specialist-grid">
+              {specialistDucks.map((duck) => <article className="agent-specialist-card" key={duck.title}>
+                <Image src={duck.image} alt={duck.alt} width={68} height={68} loading="lazy" />
+                <div><h3>{duck.title}</h3><p>{duck.description}</p></div>
+              </article>)}
+            </div>
+          </section>
+
           <div className="agent-workspace">
             <section className="agent-chat-panel" aria-labelledby="agent-chat-title">
               <div className="agent-panel-heading">
-                <div className="agent-avatar" aria-hidden="true">OD</div>
+                <div className="agent-avatar"><Image src="/Ducks/agents/interviewer.png" alt="" width={48} height={48} /></div>
                 <div><h2 id="agent-chat-title">OnlyDucks Agent</h2><p>Planning assistant · Demo mode</p></div>
                 <span className="agent-live-indicator">Preview</span>
               </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useLocale, type Locale } from "./locale-provider";
 
 const links = [
@@ -36,7 +37,7 @@ export function SiteHeader({ active, status }: { active?: string; status?: strin
   const { t } = useLocale();
   return (
     <header className="topbar">
-      <Link className="brand" href="/" aria-label="OnlyDucks"><span className="brand-mark">o</span>OnlyDucks</Link>
+      <Link className="brand" href="/" aria-label="OnlyDucks"><Image className="brand-mark-image" src="/favicon.svg" alt="" width={30} height={30} />OnlyDucks</Link>
       <nav className="main-nav" aria-label="Navegación principal">
         {links.map((item) => <Link key={item.href} className={active === item.href ? "nav-link nav-link-active" : "nav-link"} href={item.href} aria-current={active === item.href ? "page" : undefined}>{t(item.key)}</Link>)}
       </nav>

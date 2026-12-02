@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useOnlyDucksTheme } from '../components/theme-provider';
 import Link from 'next/link';
+import Image from 'next/image';
 import { FirstVisitTour } from '../components/first-visit-tour';
 import { useLocale } from '../components/locale-provider';
 import { LocaleFlagPicker } from '../components/site-header';
@@ -45,7 +46,7 @@ export default function HomePage() {
       if (!saved) return;
       const profile = JSON.parse(saved) as { displayName?: unknown; avatarDataUrl?: unknown };
       if (typeof profile.displayName === 'string' && profile.displayName.trim()) setProfileName(profile.displayName.trim());
-      if (typeof profile.avatarDataUrl === 'string' && profile.avatarDataUrl.startsWith('data:image/')) setProfileAvatar(profile.avatarDataUrl);
+      if (typeof profile.avatarDataUrl === 'string' && (profile.avatarDataUrl.startsWith('data:image/') || profile.avatarDataUrl === '/Ducks/profile-user-photo-sample/duckydev_profile.png')) setProfileAvatar(profile.avatarDataUrl);
     } catch {
       // Keep the default profile placeholder when local data is unavailable.
     }
@@ -55,7 +56,7 @@ export default function HomePage() {
     <main className={`od-social ${theme === 'dark' ? 'od-theme-dark' : 'od-theme-light'}`}>
       <header className="od-topbar">
         <Link className="od-brand" href="/" aria-label="OnlyDucks inicio">
-          <span className="od-brand-mark">o</span><span>Only<em>Ducks</em></span>
+          <Image className="od-brand-image" src="/favicon.svg" alt="" width={34} height={34} /><span>Only<em>Ducks</em></span>
         </Link>
         <nav className="od-topnav" aria-label="Navegación principal">
           <Link className="active" href="/">Inicio</Link><Link href="/welcome">Empieza aquí</Link><Link href="/mentors">Mentores</Link><Link href="/agent">Agente</Link><Link href="/sandbox">Sandbox</Link><Link href="/roadmap">Roadmap</Link><Link href="/profile">Perfil</Link><Link href="/feed">Oportunidades</Link>
@@ -71,6 +72,7 @@ export default function HomePage() {
         </div>
       </header>
       <section className="od-home-intro" aria-labelledby="home-intro-title">
+        <Image className="od-home-mascot" src="/Ducks/icons_for_webpage/Glossy Duck IT Mascot Sticker Set.png" alt="Colección de iconos de patos de OnlyDucks" width={120} height={120} priority />
         <p className="od-home-eyebrow">TU SIGUIENTE PASO EMPIEZA AQUÍ</p>
         <h1 id="home-intro-title">Aprende, practica y <span>avanza</span> en tu carrera.</h1>
         <p>OnlyDucks conecta orientación de expertos, aprendizaje práctico y oportunidades profesionales para ayudarte a convertir tus objetivos en pasos concretos.</p>
