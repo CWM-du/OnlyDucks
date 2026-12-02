@@ -90,7 +90,7 @@ jobs:
           headers_file="$(mktemp)"
           trap 'rm -f "$body_file" "$headers_file"' EXIT
 
-          curl_args=(--location --silent --show-error --connect-timeout 10 --max-time 30)
+          curl_args=(--silent --show-error --connect-timeout 10 --max-time 30)
           if [[ -n "${VERCEL_AUTOMATION_BYPASS_SECRET:-}" ]]; then
             curl_args+=(-H "x-vercel-protection-bypass: $VERCEL_AUTOMATION_BYPASS_SECRET")
             echo "Preview request authentication: Vercel automation bypass header configured"
@@ -118,6 +118,13 @@ jobs:
                   exit 0
                 fi
                 echo "Preview is reachable but serves commit '${served_commit:-not found}', expected '$EXPECTED_PREVIEW_COMMIT'; waiting for the branch alias to update."
+                ;;
+              301|302|303|307|308)
+                echo "::error::Preview returned HTTP $http_status redirect. The readiness check does not follow redirects because a protected-preview login redirect must not look like a ready application."
+                grep -iE '^(HTTP/|server:|content-type:|www-authenticate:|x-vercel-id:|x-vercel-error:)' "$headers_file" | head -n 12 || true
+                if grep -qi '^location:' "$headers_file"; then echo "Location response header: [redacted]"; fi
+                echo "Check Vercel preview protection and configure VERCEL_AUTOMATION_BYPASS_SECRET if the deployment requires authentication."
+                exit 1
                 ;;
               401|403)
                 echo "::error::Preview returned HTTP $http_status. This is an authentication/deployment-protection failure, not deployment startup delay."
