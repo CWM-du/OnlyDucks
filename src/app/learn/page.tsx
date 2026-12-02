@@ -6,9 +6,9 @@ import { SiteFooter } from "../../components/site-footer";
 import { useLocale } from "../../components/locale-provider";
 
 const ducks = [
-  { slug: "entrevistas", key: "interview" as const, image: "/ducks/interview.svg", tone: "duck-interview", intro: "Practica entrevistas, respuestas y comunicación profesional." },
-  { slug: "salario", key: "salary" as const, image: "/ducks/salary.svg", tone: "duck-salary", intro: "Prepara conversaciones salariales y evalúa condiciones." },
-  { slug: "contratos", key: "contracts" as const, image: "/ducks/contracts.svg", tone: "duck-contracts", intro: "Comprende tipos de contrato y cláusulas habituales." },
+  { slug: "entrevistas", key: "interview" as const, image: "/ducks/interview.png", tone: "duck-interview", intro: "Practica entrevistas, respuestas y comunicación profesional." },
+  { slug: "salario", key: "salary" as const, image: "/ducks/salary.png", tone: "duck-salary", intro: "Prepara conversaciones salariales y evalúa condiciones." },
+  { slug: "contratos", key: "contracts" as const, image: "/ducks/contracts.png", tone: "duck-contracts", intro: "Comprende tipos de contrato y cláusulas habituales." },
   { slug: "derecho-laboral", key: "labor" as const, image: "/ducks/contract.png.png", tone: "duck-labor", intro: "Explora derechos y obligaciones en el trabajo." },
 ];
 
