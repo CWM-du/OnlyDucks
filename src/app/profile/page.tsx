@@ -115,7 +115,7 @@ export default function ProfilePage() {
     <>
       <a className="skip-link" href="#page-content">{t('skip')}</a>
       <main className="app-shell">
-      <SiteHeader active="/profile" status="Preview" />
+      <SiteHeader active="/profile" status={t("preview")} />
 
       <section id="page-content" tabIndex={-1} className="page-intro" aria-labelledby="page-title">
         <p className="eyebrow"><span className="eyebrow-line" /> {t('profileEyebrow')}</p>
@@ -133,27 +133,27 @@ export default function ProfilePage() {
             <div><input id="avatarUpload" className="form-control" type="file" accept="image/png,image/jpeg,image/webp" onChange={updateAvatar} /><small>{t('avatarHelp')}</small></div>
           </div>
           <label className="field-label" htmlFor="displayName">{t('displayName')}</label>
-          <input id="displayName" className="form-control" value={profile.displayName} onChange={(e) => update('displayName', e.target.value)} maxLength={60} placeholder="{t('displayNamePlaceholder')}" />
+          <input id="displayName" className="form-control" value={profile.displayName} onChange={(e) => update('displayName', e.target.value)} maxLength={60} placeholder={t('displayNamePlaceholder')} />
           <label className="field-label" htmlFor="role">{t('role')}</label>
-          <input id="role" className="form-control" value={profile.role} onChange={(e) => update('role', e.target.value)} maxLength={80} placeholder="{t('rolePlaceholder')}" />
+          <input id="role" className="form-control" value={profile.role} onChange={(e) => update('role', e.target.value)} maxLength={80} placeholder={t('rolePlaceholder')} />
           <label className="field-label" htmlFor="level">{t('experience')}</label>
           <select id="level" className="form-control" value={profile.level} onChange={(e) => update('level', e.target.value)}><option value="Exploring">{t("exploring")}</option><option value="Beginner">{t("beginner")}</option><option value="Intermediate">{t("intermediate")}</option><option value="Advanced">{t("advanced")}</option><option value="Experienced professional">{t("experienced")}</option></select>
           <label className="field-label" htmlFor="interests">{t('interests')}</label>
-          <input id="interests" className="form-control" value={profile.interests} onChange={(e) => update('interests', e.target.value)} maxLength={180} placeholder="{t('interestsPlaceholder')}" />
+          <input id="interests" className="form-control" value={profile.interests} onChange={(e) => update('interests', e.target.value)} maxLength={180} placeholder={t('interestsPlaceholder')} />
           <label className="field-label" htmlFor="goal">{t('goal')}</label>
-          <input id="goal" className="form-control" value={profile.goal} onChange={(e) => update('goal', e.target.value)} maxLength={120} placeholder="{t('goalPlaceholder')}" />
+          <input id="goal" className="form-control" value={profile.goal} onChange={(e) => update('goal', e.target.value)} maxLength={120} placeholder={t('goalPlaceholder')} />
           <label className="field-label" htmlFor="bio">{t('aboutYou')}</label>
-          <textarea id="bio" className="form-control form-textarea" value={profile.bio} onChange={(e) => update('bio', e.target.value)} maxLength={360} rows={4} placeholder="{t('aboutPlaceholder')}" />
+          <textarea id="bio" className="form-control form-textarea" value={profile.bio} onChange={(e) => update('bio', e.target.value)} maxLength={360} rows={4} placeholder={t('aboutPlaceholder')} />
           <div className="form-actions"><button className="button button-primary" type="submit" disabled={!ready}>{t('saveDevice')}</button><button className="button button-secondary" type="button" onClick={loadDemoProfile}>{t('loadDemo')}</button><button className="button button-secondary" type="button" onClick={clearProfile}>{t('clearProfile')}</button></div>
           <p className="form-feedback" id="profile-form-status" role="status" aria-live="polite" aria-atomic="true">{saveStatus === 'storage-unavailable' ? t('storageUnavailable') : saveStatus === 'save-error' ? t('saveError') : saveStatus === 'clear-error' ? t('clearError') : saveStatus === 'cleared' ? t('cleared') : saveStatus === 'saved' ? t('saved') : t('unsaved')}</p>
         </form>
 
         <aside className="profile-preview" aria-label="Live profile preview">
           <p className="eyebrow">{t('livePreview')}</p><div className="profile-avatar" aria-hidden="true">{profile.avatarDataUrl ? <img src={profile.avatarDataUrl} alt="" /> : profile.displayName.trim() ? profile.displayName.trim().slice(0, 2).toUpperCase() : 'OD'}</div>
-          <h2>{profile.displayName.trim() || '{t('yourName')}'}</h2><p className="profile-role">{profile.role || '{t('yourRole')}'}</p>
+          <h2>{profile.displayName.trim() || t('yourName')}</h2><p className="profile-role">{profile.role || t('yourRole')}</p>
           <span className="profile-level">{profile.level}</span>
-          <div className="preview-divider" /><h3>{t('interestedIn')}</h3><p>{profile.interests || '{t('interestsEmpty')}'}</p>
-          <h3>{t('nextGoal')}</h3><p>{profile.goal || '{t('goalEmpty')}'}</p>
+          <div className="preview-divider" /><h3>{t('interestedIn')}</h3><p>{profile.interests || t('interestsEmpty')}</p>
+          <h3>{t('nextGoal')}</h3><p>{profile.goal || t('goalEmpty')}</p>
           {profile.bio && <><h3>{t('about')}</h3><p>{profile.bio}</p></>}
           <span className="preview-footnote">{t('previewPrivate')}</span>
         </aside>
