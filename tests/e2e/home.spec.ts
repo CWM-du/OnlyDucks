@@ -81,7 +81,7 @@ test('feed search filters preview topics and opportunities', async ({ page }) =>
 });
 
 
-test('capture deployed preview at mobile, tablet and desktop sizes in both themes', async ({ page }) => {
+test('capture production build at mobile, tablet and desktop sizes in both themes', async ({ page }) => {
   const fs = await import('node:fs/promises');
   await fs.mkdir('artifacts/visual', { recursive: true });
   for (const theme of ['light', 'dark']) {
