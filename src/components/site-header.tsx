@@ -29,11 +29,10 @@ export function SiteHeader({ active, status }: { active?: string; status?: strin
       <nav className="main-nav" aria-label="Navegación principal">
         {links.map((item) => <Link key={item.href} className={active === item.href ? "nav-link nav-link-active" : "nav-link"} href={item.href} aria-current={active === item.href ? "page" : undefined}>{t(item.key)}</Link>)}
       </nav>
-      <label className="locale-picker">
-        <span className="sr-only">{t("language")}</span>
+      <label className="locale-picker" aria-label="Cambiar idioma">
         <span className="locale-flag" aria-hidden="true">{selectedLocale.flag}</span>
-        <select aria-label={t("language")} value={locale} onChange={(event) => setLocale(event.target.value as Locale)}>
-          {localeOptions.map((option) => <option key={option.value} value={option.value}>{option.flag} {option.label}</option>)}
+        <select aria-label="Cambiar idioma" title={selectedLocale.flag} value={locale} onChange={(event) => setLocale(event.target.value as Locale)}>
+          {localeOptions.map((option) => <option key={option.value} value={option.value}>{option.flag}</option>)}
         </select>
       </label>
       <span className="environment-pill"><span className="status-dot" />{status ?? t("preview")}</span>
