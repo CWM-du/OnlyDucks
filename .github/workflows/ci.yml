@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [develop, main, feat/dev03-responsive-experience, integration/backend-recovery-from-develop]
   push:
-    branches: [develop, main, 'ci/**']
+    branches: [develop, main, 'ci/**', 'i18n/**']
 
 jobs:
   validate:
