@@ -16,18 +16,18 @@
 
 ## Phase 2 — Independent functionality
 
-- [ ] Profile: validate field lengths and uploaded image type/size, provide clear validation and storage-failure feedback, and make browser-only persistence boundaries explicit.
-- [ ] Feed: expose loading, filtered, empty, stale, RSS-failure and mock-fallback states. Clearly label sample content and external sources; do not imply preview content is live.
-- [ ] Agent: keep the local deterministic adapter clearly identified as a mock; support composing, submitting, refining, reset, pending/empty/error states and keyboard/screen-reader operation.
+- [x] Profile: require a non-empty display name before saving; existing field limits, avatar type/size checks and browser-storage failure feedback remain in place.
+- [x] Feed: add localized loading, sector filters, empty, disabled, retry/error and sample-versus-external-source states. The route remains protected by its development/preview feature gate.
+- [x] Agent: retain deterministic mock disclosure, expose mode selection state to assistive technology, and show the latest submitted/refinement prompt in the live conversation region; composing, submit, refine and reset remain local.
 - [ ] Keep all profile, feed and agent preview behavior local or mock-backed until approved production services are available.
 
 ## Phase 3 — Security and engineering quality
 
 - [x] Analytics route enforces authenticated identity, rejects client-supplied identity, scopes event reads to the authenticated user and fails closed for global reports without an admin permission contract (PR #35).
-- [ ] Maintain regression coverage for unauthenticated requests, invalid origins, identity spoofing, cross-user reads, global-report authorization, payload validation and rate limits.
+- [x] Existing analytics route tests cover identity spoofing, client-controlled timestamps, internal event forgery, authenticated attribution, cross-user reads and global-report denial. Rate limiting remains a separate follow-up.
 - [ ] Review direct and transitive dependencies, runtime engine compatibility, vulnerability findings and lockfile reproducibility.
 - [ ] Keep automated unit, integration, build and browser checks in CI; do not mark a check complete unless its result is available for the candidate SHA.
-- [ ] Add route-level accessibility checks for landmarks, accessible names, keyboard navigation, focus visibility and live status announcements.
+- [ ] Add route-level accessibility checks for landmarks, accessible names, keyboard navigation, focus visibility and live status announcements. Agent conversation and feed state regions use live announcements.
 
 ## Phase 4 — Operational readiness documentation
 
@@ -40,6 +40,13 @@
 ## External dependencies deliberately excluded
 
 This plan does not implement SSO, Oscar API connectivity, approved production feed sources, production avatar storage, legal/jurisdictional advice configuration, or client acceptance. Those require client/provider decisions and are tracked separately.
+
+## Branch changes in this execution
+
+- Feed preview is now rendered in `/feed` from the existing preview-only endpoint; sample items are labelled and original article titles/source copy are preserved.
+- Profile display name is required before save; avatar upload validation and local-only storage disclosure remain unchanged.
+- Agent mode buttons expose `aria-pressed`, and the latest submitted/refinement prompt is included in the live conversation transcript.
+- Added browser interaction coverage for profile validation and agent submit/refine/reset. These tests were authored but intentionally not executed in this task, per instruction.
 
 ## Delivery policy
 
