@@ -88,7 +88,9 @@
     "about": "Über mich",
     "previewPrivate": "Nur Vorschau · Nicht öffentlich sichtbar",
     "footerTagline": "Lernen mit Blick auf den nächsten Schritt.",
-    "earlyPreview": "Frühe Vorschau"
+    "earlyPreview": "Frühe Vorschau",
+    "welcomeChecklist": "DEINE START-CHECKLISTE",
+    "roadmapChecklist": "DEINE CHECKLISTE"
   },
   "interface": {
     "Skip to main content": "Zum Hauptinhalt springen",
