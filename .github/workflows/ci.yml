@@ -39,6 +39,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check formatting for localization changes
+        run: npx prettier --check src/components/locale-provider.tsx src/locales/*.json tests/e2e/home.spec.ts tests/e2e/localization.spec.ts
+
       - name: Validate Prisma schema
         run: npx prisma validate
 
