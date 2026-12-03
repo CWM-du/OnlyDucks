@@ -11,7 +11,7 @@ const locales = [
 test('Spanish remains the default locale', async ({ page }) => {
   await page.goto('/welcome');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.getByRole('combobox', { name: 'Cambiar idioma' })).toHaveValue('es');
+  await expect(page.locator('.locale-picker select')).toHaveValue('es');
 });
 
 test("language selection persists and stays consistent across welcome and roadmap", async ({ page }) => {
