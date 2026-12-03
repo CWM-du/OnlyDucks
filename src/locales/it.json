@@ -88,7 +88,9 @@
     "about": "Informazioni",
     "previewPrivate": "Solo anteprima · Non visibile pubblicamente",
     "footerTagline": "Imparare pensando al prossimo passo.",
-    "earlyPreview": "Anteprima iniziale"
+    "earlyPreview": "Anteprima iniziale",
+    "welcomeChecklist": "LA TUA CHECKLIST INIZIALE",
+    "roadmapChecklist": "LA TUA CHECKLIST"
   },
   "interface": {
     "Skip to main content": "Vai al contenuto principale",
