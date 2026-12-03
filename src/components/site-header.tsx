@@ -26,7 +26,7 @@ export function LocaleFlagPicker() {
   return (
     <label className="locale-picker" aria-label={t("language")}>
       <span className="locale-flag" aria-hidden="true">{selected.flag}</span>
-      <select aria-label="Cambiar idioma" title={selected.flag} value={locale} onChange={(event) => setLocale(event.target.value as Locale)}>
+      <select aria-label={t("language")} title={selected.flag} value={locale} onChange={(event) => setLocale(event.target.value as Locale)}>
         {localeOptions.map((option) => <option key={option.value} value={option.value}>{option.flag}</option>)}
       </select>
     </label>
