@@ -5,6 +5,7 @@ import { SiteFooter } from '../../components/site-footer';
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { useLocale } from '../../components/locale-provider';
 
 const items = [
   { id: 'orientation', title: 'Understand the OnlyDucks journey', detail: 'See how learning, practice and opportunity connect.', href: '/welcome', action: 'Review the journey' },
@@ -27,6 +28,7 @@ function readOnboardingProgress(value: string | null): string[] {
 }
 
 export default function WelcomePage() {
+  const { t } = useLocale();
   const [done, setDone] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
@@ -58,7 +60,7 @@ export default function WelcomePage() {
       <SiteHeader active="/welcome" status="Preview" />
       <section id="page-content" tabIndex={-1} className="welcome-hero" aria-labelledby="page-title"><p className="eyebrow"><span className="eyebrow-line" /> YOUR FIRST STEPS</p><h1 id="page-title">Welcome to a more <span className="heading-accent">connected</span> developer journey.</h1><p className="hero-copy">OnlyDucks connects what you want to understand with what you can do next. Start with one small action; there is no setup required for this preview.</p><div className="welcome-hero-note"><span className="welcome-note-mark">i</span><p><strong>Learn → Demonstrate → Opportunity.</strong> Explore a learning approach, turn insight into practice, and use that momentum to decide what comes next.</p></div></section>
       <section className="onboarding-checklist" aria-labelledby="checklist-title">
-        <div className="section-heading"><div><p className="eyebrow">YOUR STARTING CHECKLIST</p><h2 id="checklist-title">Make this space yours.</h2></div><span className="section-note" aria-live="polite">{done.length} of {items.length} completed</span></div>
+        <div className="section-heading"><div><p className="eyebrow">{t('welcomeChecklist')}</p><h2 id="checklist-title">Make this space yours.</h2></div><span className="section-note" aria-live="polite">{done.length} of {items.length} completed</span></div>
         <div className="onboarding-progress"><div className="progress-meter" role="progressbar" aria-label="Onboarding progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-valuetext={`${done.length} of ${items.length} steps completed`}><span style={{ width: percent + '%' }} /></div><strong>{percent}%</strong></div>
         <div className="onboarding-list">{items.map((item, index) => <article className={'onboarding-item' + (done.includes(item.id) ? ' onboarding-item-done' : '')} key={item.id}><label className="onboarding-check"><input type="checkbox" checked={done.includes(item.id)} onChange={() => toggle(item.id)} disabled={!ready} /><span className="onboarding-item-copy"><span className="onboarding-index">STEP 0{index + 1}</span><strong>{item.title}</strong><span>{item.detail}</span></span></label><Link className="card-link" href={item.href}>{item.action} <span aria-hidden="true">→</span></Link></article>)}</div>
         <p className="local-data-note" role="status" aria-live="polite">{storageAvailable ? 'Checklist progress is stored in this browser only. It is not synced to an account.' : "Browser storage is unavailable. Changes remain only while this page is open and will be lost when you leave or refresh."}</p>

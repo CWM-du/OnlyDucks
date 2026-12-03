@@ -5,6 +5,7 @@ import { SiteFooter } from '../../components/site-footer';
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { useLocale } from '../../components/locale-provider';
 
 const phases = [
   { id: 'foundations', number: '01', title: 'Build your foundations', description: 'Choose a core skill and make the fundamentals feel familiar.', duration: 'Start small', tasks: ['Choose one skill to focus on', 'Write down what you already know', 'Pick one concept to practise this week'] },
@@ -27,6 +28,7 @@ function readRoadmapProgress(value: string | null): string[] {
 }
 
 export default function RoadmapPage() {
+  const { t } = useLocale();
   const [completed, setCompleted] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
@@ -60,7 +62,7 @@ export default function RoadmapPage() {
       <SiteHeader active="/roadmap" status="Preview" />
       <section id="page-content" tabIndex={-1} className="page-intro" aria-labelledby="page-title"><p className="eyebrow"><span className="eyebrow-line" /> A PATH YOU CAN SHAPE</p><h1 id="page-title">Make progress <span className="heading-accent">visible.</span></h1><p className="hero-copy">A flexible learning path from foundations to opportunities. Use it as a guide, not a deadline.</p></section>
       <section className="roadmap-progress" aria-label="Your roadmap progress">
-        <div><p className="eyebrow">YOUR CHECKLIST</p><strong aria-live="polite">{completed.length} of {total} steps completed</strong><p role="status" aria-live="polite">{storageAvailable ? 'Progress is stored in this browser only.' : "Browser storage is unavailable. Changes remain only while this page is open and will be lost when you leave or refresh."}</p></div>
+        <div><p className="eyebrow">{t('roadmapChecklist')}</p><strong aria-live="polite">{completed.length} of {total} steps completed</strong><p role="status" aria-live="polite">{storageAvailable ? 'Progress is stored in this browser only.' : "Browser storage is unavailable. Changes remain only while this page is open and will be lost when you leave or refresh."}</p></div>
         <div className="progress-meter" role="progressbar" aria-label="Roadmap completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-valuetext={`${completed.length} of ${total} steps completed`}><span style={{ width: percent + '%' }} /></div><strong className="progress-percent">{percent}%</strong>
       </section>
       <div className="roadmap-list">

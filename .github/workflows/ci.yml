@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [develop, main, feat/dev03-responsive-experience, integration/backend-recovery-from-develop]
   push:
-    branches: [develop, main, 'ci/**']
+    branches: [develop, main, 'ci/**', 'i18n/**']
 
 jobs:
   validate:
@@ -38,6 +38,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Check formatting for localization changes
+        run: npx prettier --check src/components/locale-provider.tsx src/locales/*.json tests/e2e/localization.spec.ts
 
       - name: Validate Prisma schema
         run: npx prisma validate

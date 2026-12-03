@@ -5,6 +5,7 @@ import { SiteFooter } from '../../components/site-footer';
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { useLocale } from '../../components/locale-provider';
 
 type Profile = { displayName: string; role: string; level: string; interests: string; goal: string; bio: string; avatarDataUrl: string };
 const emptyProfile: Profile = { displayName: '', role: '', level: 'Exploring', interests: '', goal: '', bio: '', avatarDataUrl: '' };
@@ -46,6 +47,7 @@ function readProfile(value: string | null): Profile {
 }
 
 export default function ProfilePage() {
+  const { t } = useLocale();
   const [profile, setProfile] = useState<Profile>(emptyProfile);
   const [saveStatus, setSaveStatus] = useState<'unsaved' | 'saved' | 'save-error' | 'cleared' | 'clear-error' | 'storage-unavailable'>('unsaved');
   const [ready, setReady] = useState(false);
@@ -111,49 +113,49 @@ export default function ProfilePage() {
 
   return (
     <>
-      <a className="skip-link" href="#page-content">Skip to main content</a>
+      <a className="skip-link" href="#page-content">{t('skip')}</a>
       <main className="app-shell">
-      <SiteHeader active="/profile" status="Preview" />
+      <SiteHeader active="/profile" status={t("preview")} />
 
       <section id="page-content" tabIndex={-1} className="page-intro" aria-labelledby="page-title">
-        <p className="eyebrow"><span className="eyebrow-line" /> YOUR DEVELOPER SPACE</p>
-        <h1 id="page-title">Make it <span className="heading-accent">yours.</span></h1>
-        <p className="hero-copy">Create a lightweight snapshot of what you do, what you are learning, and where you want to go next.</p>
+        <p className="eyebrow"><span className="eyebrow-line" /> {t('profileEyebrow')}</p>
+        <h1 id="page-title">{t('profileTitle')}</h1>
+        <p className="hero-copy">{t('profileLead')}</p>
       </section>
 
-      <div className="local-data-note" role="note"><strong>Private preview:</strong> this profile is saved only in this browser. It is not connected to your account or shared with mentors.</div>
+      <div className="local-data-note" role="note"><strong>{t('privatePreview')}</strong> {t('privatePreviewBody')}</div>
       <div className="profile-layout">
         <form className="profile-form" onSubmit={saveProfile}>
-          <div className="section-heading"><div><p className="eyebrow">YOUR DETAILS</p><h2>Developer profile</h2></div><span className="section-note">Optional fields</span></div>
-          <label className="field-label" htmlFor="avatarUpload">Profile avatar</label>
+          <div className="section-heading"><div><p className="eyebrow">{t('yourDetails')}</p><h2>{t('developerProfile')}</h2></div><span className="section-note">{t('optionalFields')}</span></div>
+          <label className="field-label" htmlFor="avatarUpload">{t('avatar')}</label>
           <div className="profile-avatar-editor">
             <span className="profile-avatar" aria-hidden="true">{profile.avatarDataUrl ? <img src={profile.avatarDataUrl} alt="" /> : profile.displayName.trim() ? profile.displayName.trim().slice(0, 2).toUpperCase() : 'OD'}</span>
-            <div><input id="avatarUpload" className="form-control" type="file" accept="image/png,image/jpeg,image/webp" onChange={updateAvatar} /><small>PNG, JPG or WebP · max 1 MB. Stored on this device in this preview.</small></div>
+            <div><input id="avatarUpload" className="form-control" type="file" accept="image/png,image/jpeg,image/webp" onChange={updateAvatar} /><small>{t('avatarHelp')}</small></div>
           </div>
-          <label className="field-label" htmlFor="displayName">Display name</label>
-          <input id="displayName" className="form-control" value={profile.displayName} onChange={(e) => update('displayName', e.target.value)} maxLength={60} placeholder="How should we call you?" />
-          <label className="field-label" htmlFor="role">Current role or focus</label>
-          <input id="role" className="form-control" value={profile.role} onChange={(e) => update('role', e.target.value)} maxLength={80} placeholder="e.g. Frontend developer, student, career changer" />
-          <label className="field-label" htmlFor="level">Experience level</label>
-          <select id="level" className="form-control" value={profile.level} onChange={(e) => update('level', e.target.value)}><option>Exploring</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Experienced professional</option></select>
-          <label className="field-label" htmlFor="interests">Technologies and interests</label>
-          <input id="interests" className="form-control" value={profile.interests} onChange={(e) => update('interests', e.target.value)} maxLength={180} placeholder="e.g. TypeScript, Python, UX, cloud" />
-          <label className="field-label" htmlFor="goal">A goal you are working towards</label>
-          <input id="goal" className="form-control" value={profile.goal} onChange={(e) => update('goal', e.target.value)} maxLength={120} placeholder="e.g. Ship my first full-stack project" />
-          <label className="field-label" htmlFor="bio">A little about you</label>
-          <textarea id="bio" className="form-control form-textarea" value={profile.bio} onChange={(e) => update('bio', e.target.value)} maxLength={360} rows={4} placeholder="What motivates you to build and learn?" />
-          <div className="form-actions"><button className="button button-primary" type="submit" disabled={!ready}>Save on this device</button><button className="button button-secondary" type="button" onClick={loadDemoProfile}>Load demo user</button><button className="button button-secondary" type="button" onClick={clearProfile}>Clear profile</button></div>
-          <p className="form-feedback" id="profile-form-status" role="status" aria-live="polite" aria-atomic="true">{saveStatus === 'storage-unavailable' ? 'Browser storage is unavailable. Profile changes remain only while this page is open and will be lost when you leave or refresh.' : saveStatus === 'save-error' ? 'Could not save your profile in this browser. Check available storage and try again.' : saveStatus === 'clear-error' ? 'The form was cleared, but saved data could not be removed from this browser.' : saveStatus === 'cleared' ? 'Profile and avatar cleared from this browser.' : saveStatus === 'saved' ? 'Profile and avatar saved in this browser.' : 'Changes are not saved until you choose Save.'}</p>
+          <label className="field-label" htmlFor="displayName">{t('displayName')}</label>
+          <input id="displayName" className="form-control" value={profile.displayName} onChange={(e) => update('displayName', e.target.value)} maxLength={60} placeholder={t('displayNamePlaceholder')} />
+          <label className="field-label" htmlFor="role">{t('role')}</label>
+          <input id="role" className="form-control" value={profile.role} onChange={(e) => update('role', e.target.value)} maxLength={80} placeholder={t('rolePlaceholder')} />
+          <label className="field-label" htmlFor="level">{t('experience')}</label>
+          <select id="level" className="form-control" value={profile.level} onChange={(e) => update('level', e.target.value)}><option value="Exploring">{t("exploring")}</option><option value="Beginner">{t("beginner")}</option><option value="Intermediate">{t("intermediate")}</option><option value="Advanced">{t("advanced")}</option><option value="Experienced professional">{t("experienced")}</option></select>
+          <label className="field-label" htmlFor="interests">{t('interests')}</label>
+          <input id="interests" className="form-control" value={profile.interests} onChange={(e) => update('interests', e.target.value)} maxLength={180} placeholder={t('interestsPlaceholder')} />
+          <label className="field-label" htmlFor="goal">{t('goal')}</label>
+          <input id="goal" className="form-control" value={profile.goal} onChange={(e) => update('goal', e.target.value)} maxLength={120} placeholder={t('goalPlaceholder')} />
+          <label className="field-label" htmlFor="bio">{t('aboutYou')}</label>
+          <textarea id="bio" className="form-control form-textarea" value={profile.bio} onChange={(e) => update('bio', e.target.value)} maxLength={360} rows={4} placeholder={t('aboutPlaceholder')} />
+          <div className="form-actions"><button className="button button-primary" type="submit" disabled={!ready}>{t('saveDevice')}</button><button className="button button-secondary" type="button" onClick={loadDemoProfile}>{t('loadDemo')}</button><button className="button button-secondary" type="button" onClick={clearProfile}>{t('clearProfile')}</button></div>
+          <p className="form-feedback" id="profile-form-status" role="status" aria-live="polite" aria-atomic="true">{saveStatus === 'storage-unavailable' ? t('storageUnavailable') : saveStatus === 'save-error' ? t('saveError') : saveStatus === 'clear-error' ? t('clearError') : saveStatus === 'cleared' ? t('cleared') : saveStatus === 'saved' ? t('saved') : t('unsaved')}</p>
         </form>
 
         <aside className="profile-preview" aria-label="Live profile preview">
-          <p className="eyebrow">LIVE PREVIEW</p><div className="profile-avatar" aria-hidden="true">{profile.avatarDataUrl ? <img src={profile.avatarDataUrl} alt="" /> : profile.displayName.trim() ? profile.displayName.trim().slice(0, 2).toUpperCase() : 'OD'}</div>
-          <h2>{profile.displayName.trim() || 'Your name here'}</h2><p className="profile-role">{profile.role || 'Your role or current focus'}</p>
+          <p className="eyebrow">{t('livePreview')}</p><div className="profile-avatar" aria-hidden="true">{profile.avatarDataUrl ? <img src={profile.avatarDataUrl} alt="" /> : profile.displayName.trim() ? profile.displayName.trim().slice(0, 2).toUpperCase() : 'OD'}</div>
+          <h2>{profile.displayName.trim() || t('yourName')}</h2><p className="profile-role">{profile.role || t('yourRole')}</p>
           <span className="profile-level">{profile.level}</span>
-          <div className="preview-divider" /><h3>Interested in</h3><p>{profile.interests || 'Your technologies and interests will appear here.'}</p>
-          <h3>Next goal</h3><p>{profile.goal || 'Add a goal to give your learning direction.'}</p>
-          {profile.bio && <><h3>About</h3><p>{profile.bio}</p></>}
-          <span className="preview-footnote">Preview only · Not publicly visible</span>
+          <div className="preview-divider" /><h3>{t('interestedIn')}</h3><p>{profile.interests || t('interestsEmpty')}</p>
+          <h3>{t('nextGoal')}</h3><p>{profile.goal || t('goalEmpty')}</p>
+          {profile.bio && <><h3>{t('about')}</h3><p>{profile.bio}</p></>}
+          <span className="preview-footnote">{t('previewPrivate')}</span>
         </aside>
       </div>
       <SiteFooter />

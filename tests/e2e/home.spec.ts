@@ -24,6 +24,8 @@ test('theme preference is shared across routes and persists after reload', async
 
 test('profile avatar can be uploaded, previewed and saved locally', async ({ page }) => {
   await page.goto('/profile');
+  await page.locator('.locale-picker select').selectOption('en');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.locator('#avatarUpload').setInputFiles({
     name: 'avatar.png',
     mimeType: 'image/png',
@@ -32,8 +34,17 @@ test('profile avatar can be uploaded, previewed and saved locally', async ({ pag
   await expect(page.locator('.profile-preview .profile-avatar img')).toBeVisible();
   await page.getByRole('button', { name: 'Save on this device' }).click();
   await expect(page.getByRole('status')).toContainText('Profile and avatar saved in this browser.');
+  const savedAvatar = await page.locator('.profile-preview .profile-avatar img').getAttribute('src');
+  expect(savedAvatar).toMatch(/^data:image\/png;base64,/);
   await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('.profile-preview .profile-avatar img')).toBeVisible();
+  await expect(page.locator('.profile-preview .profile-avatar img')).toHaveAttribute('src', savedAvatar!);
+  const persistedAvatar = await page.evaluate(() => {
+    const profile = JSON.parse(localStorage.getItem('onlyducks:developer-profile:v1') ?? '{}');
+    return profile.avatarDataUrl;
+  });
+  expect(persistedAvatar).toBe(savedAvatar);
 });
 
 test('feed remains usable at a mobile viewport', async ({ page }) => {
