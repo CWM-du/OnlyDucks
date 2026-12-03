@@ -9,7 +9,7 @@ import fr from '../locales/fr.json';
 import it from '../locales/it.json';
 import de from '../locales/de.json';
 
-export type Locale = "es" | "en" | "fr" | "it" | "de";
+export type Locale = 'es' | 'en' | 'fr' | 'it' | 'de';
 
 const catalogs = { es, en, fr, it, de } as const;
 type MessageKey = keyof typeof es.messages;
@@ -25,7 +25,7 @@ const LocaleContext = createContext<{
 } | null>(null);
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("es");
+  const [locale, setLocaleState] = useState<Locale>('es');
 
   useEffect(() => {
     const saved = window.localStorage.getItem('onlyducks-locale');
@@ -42,11 +42,14 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     setLocaleState(next);
   };
 
-  const value = useMemo(() => ({
-    locale,
-    setLocale,
-    t: (key: MessageKey) => catalogs[locale].messages[key],
-  }), [locale]);
+  const value = useMemo(
+    () => ({
+      locale,
+      setLocale,
+      t: (key: MessageKey) => catalogs[locale].messages[key],
+    }),
+    [locale],
+  );
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
@@ -69,14 +72,14 @@ function translateInterfaceString(value: string, locale: Locale): string {
 }
 
 function translateTree(node: ReactNode, locale: Locale): ReactNode {
-  if (typeof node === "string") return translateInterfaceString(node, locale);
+  if (typeof node === 'string') return translateInterfaceString(node, locale);
   if (Array.isArray(node)) return node.map((child) => translateTree(child, locale));
   if (!isValidElement<Record<string, unknown>>(node)) return node;
 
   const props: Record<string, unknown> = { ...node.props };
   for (const key of ['aria-label', 'aria-description', 'aria-valuetext', 'alt', 'placeholder', 'title']) {
     const propValue = props[key];
-    if (typeof propValue === "string") props[key] = translateInterfaceString(propValue, locale);
+    if (typeof propValue === 'string') props[key] = translateInterfaceString(propValue, locale);
   }
   if (props.children !== undefined) props.children = translateTree(props.children as ReactNode, locale);
   return cloneElement(node, props);
