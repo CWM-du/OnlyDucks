@@ -39,13 +39,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Format localization changes
-        run: |
-          npx prettier --write src/components/locale-provider.tsx src/locales/*.json tests/e2e/localization.spec.ts
-          echo '--- FORMATTED_LOCALE_PROVIDER ---'
-          cat src/components/locale-provider.tsx
-          echo '--- FORMATTED_LOCALIZATION_TEST ---'
-          cat tests/e2e/localization.spec.ts
+      - name: Check formatting for localization changes
+        run: npx prettier --check src/components/locale-provider.tsx src/locales/*.json tests/e2e/localization.spec.ts
 
       - name: Validate Prisma schema
         run: npx prisma validate
