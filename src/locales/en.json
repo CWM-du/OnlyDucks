@@ -88,7 +88,9 @@
     "about": "About",
     "previewPrivate": "Preview only · Not publicly visible",
     "footerTagline": "Learning, with a next step in mind.",
-    "earlyPreview": "Early preview"
+    "earlyPreview": "Early preview",
+    "welcomeChecklist": "YOUR STARTING CHECKLIST",
+    "roadmapChecklist": "YOUR CHECKLIST"
   },
   "interface": {
     "Skip to main content": "Skip to main content",
