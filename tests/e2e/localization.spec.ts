@@ -8,15 +8,32 @@ const locales = [
   { code: "de", welcome: "DEINE START-CHECKLISTE", roadmap: "DEINE CHECKLISTE" },
 ];
 
-test("locale selection translates shared UI and multiple routes in all five languages", async ({ page }) => {
+test("Spanish remains the default locale", async ({ page }) => {
+  await page.goto("/welcome");
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page.getByRole("combobox", { name: "Cambiar idioma" })).toHaveValue("es");
+});
+
+test("language selection persists and stays consistent across welcome and roadmap", async ({ page }) => {
+  await page.goto("/welcome");
+
   for (const locale of locales) {
-    await page.goto("/welcome");
-    await page.evaluate((code) => localStorage.setItem("onlyducks-locale", code), locale.code);
-    await page.reload();
+    const picker = page.getByRole("combobox", { name: "Cambiar idioma" });
+    await picker.selectOption(locale.code);
+    await expect(page.locator("html")).toHaveAttribute("lang", locale.code);
     await expect(page.getByText(locale.welcome, { exact: true })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("onlyducks-locale"))).toBe(locale.code);
 
     await page.goto("/roadmap");
-    await expect(page.getByText(locale.roadmap, { exact: true })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", locale.code);
+    await expect(page.getByText(locale.roadmap, { exact: true })).toBeVisible();
+
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("lang", locale.code);
+    await expect(page.getByText(locale.roadmap, { exact: true })).toBeVisible();
+
+    await page.goto("/welcome");
+    await expect(page.locator("html")).toHaveAttribute("lang", locale.code);
+    await expect(page.getByText(locale.welcome, { exact: true })).toBeVisible();
   }
 });
