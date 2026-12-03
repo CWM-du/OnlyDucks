@@ -88,7 +88,9 @@
     "about": "Acerca de",
     "previewPrivate": "Solo vista previa · No es público",
     "footerTagline": "Aprende con el siguiente paso en mente.",
-    "earlyPreview": "Vista previa inicial"
+    "earlyPreview": "Vista previa inicial",
+    "welcomeChecklist": "TU LISTA INICIAL",
+    "roadmapChecklist": "TU LISTA"
   },
   "interface": {
     "Skip to main content": "Saltar al contenido principal",
