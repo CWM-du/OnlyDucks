@@ -24,7 +24,7 @@ test('theme preference is shared across routes and persists after reload', async
 
 test('profile avatar can be uploaded, previewed and saved locally', async ({ page }) => {
   await page.goto('/profile');
-  await page.getByRole('combobox', { name: 'Cambiar idioma' }).selectOption('en');
+  await page.locator('.locale-picker select').selectOption('en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.locator('#avatarUpload').setInputFiles({
     name: 'avatar.png',
