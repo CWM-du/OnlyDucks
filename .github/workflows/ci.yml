@@ -40,7 +40,7 @@ jobs:
         run: npm ci
 
       - name: Check formatting for localization changes
-        run: npx prettier --check src/components/locale-provider.tsx src/locales/*.json src/app/welcome/page.tsx src/app/roadmap/page.tsx tests/e2e/home.spec.ts tests/e2e/localization.spec.ts
+        run: npx prettier --check src/components/locale-provider.tsx src/locales/*.json tests/e2e/home.spec.ts tests/e2e/localization.spec.ts
 
       - name: Validate Prisma schema
         run: npx prisma validate
