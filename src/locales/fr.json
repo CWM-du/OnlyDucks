@@ -88,7 +88,9 @@
     "about": "À propos",
     "previewPrivate": "Aperçu uniquement · Non visible publiquement",
     "footerTagline": "Apprendre en gardant la prochaine étape en tête.",
-    "earlyPreview": "Aperçu initial"
+    "earlyPreview": "Aperçu initial",
+    "welcomeChecklist": "VOTRE LISTE DE DÉPART",
+    "roadmapChecklist": "VOTRE LISTE"
   },
   "interface": {
     "Skip to main content": "Aller au contenu principal",
