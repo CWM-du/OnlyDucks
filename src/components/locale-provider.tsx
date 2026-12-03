@@ -77,11 +77,19 @@ function translateTree(node: ReactNode, locale: Locale): ReactNode {
   if (!isValidElement<Record<string, unknown>>(node)) return node;
 
   const props: Record<string, unknown> = { ...node.props };
-  for (const key of ['aria-label', 'aria-description', 'aria-valuetext', 'alt', 'placeholder', 'title']) {
+  for (const key of [
+    'aria-label',
+    'aria-description',
+    'aria-valuetext',
+    'alt',
+    'placeholder',
+    'title',
+  ]) {
     const propValue = props[key];
     if (typeof propValue === 'string') props[key] = translateInterfaceString(propValue, locale);
   }
-  if (props.children !== undefined) props.children = translateTree(props.children as ReactNode, locale);
+  if (props.children !== undefined)
+    props.children = translateTree(props.children as ReactNode, locale);
   return cloneElement(node, props);
 }
 
