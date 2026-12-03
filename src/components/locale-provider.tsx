@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import { cloneElement, isValidElement, type ReactNode } from "react";
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { cloneElement, isValidElement, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
-import es from "../locales/es.json";
-import en from "../locales/en.json";
-import fr from "../locales/fr.json";
-import it from "../locales/it.json";
-import de from "../locales/de.json";
+import es from '../locales/es.json';
+import en from '../locales/en.json';
+import fr from '../locales/fr.json';
+import it from '../locales/it.json';
+import de from '../locales/de.json';
 
 export type Locale = "es" | "en" | "fr" | "it" | "de";
 
@@ -28,7 +28,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("es");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("onlyducks-locale");
+    const saved = window.localStorage.getItem('onlyducks-locale');
     if (isLocale(saved)) setLocaleState(saved);
   }, []);
 
@@ -37,7 +37,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   }, [locale]);
 
   const setLocale = (next: Locale) => {
-    window.localStorage.setItem("onlyducks-locale", next);
+    window.localStorage.setItem('onlyducks-locale', next);
     document.documentElement.lang = next;
     setLocaleState(next);
   };
@@ -53,7 +53,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
 
 export function useLocale() {
   const value = useContext(LocaleContext);
-  if (!value) throw new Error("useLocale must be used within LocaleProvider");
+  if (!value) throw new Error('useLocale must be used within LocaleProvider');
   return value;
 }
 
@@ -74,7 +74,7 @@ function translateTree(node: ReactNode, locale: Locale): ReactNode {
   if (!isValidElement<Record<string, unknown>>(node)) return node;
 
   const props: Record<string, unknown> = { ...node.props };
-  for (const key of ["aria-label", "aria-description", "aria-valuetext", "alt", "placeholder", "title"]) {
+  for (const key of ['aria-label', 'aria-description', 'aria-valuetext', 'alt', 'placeholder', 'title']) {
     const propValue = props[key];
     if (typeof propValue === "string") props[key] = translateInterfaceString(propValue, locale);
   }
