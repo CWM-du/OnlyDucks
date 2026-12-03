@@ -869,7 +869,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   color:var(--ink);
 }
 :root[data-theme="light"] .topbar { background:rgba(255,255,255,.88); border-bottom-color:#dce8f0; }
-:root[data-theme="light"] .brand,:root[data-theme="light"] .home-hero h1,:root[data-theme="light"] .page-intro h1,:root[data-theme="light"] .welcome-hero h1,:root[data-theme="light"] .sandbox-page > h1 { color:#18364d; text-shadow:none; }
+:root[data-theme="light"] .brand,:root[data-theme="light"] .home-hero h1,:root[data-theme="light"] .page-intro h1,:root[data-theme="light"] .welcome-hero h1,:root[data-theme="light"] .sandbox-page > h1 { color:#ffffff; text-shadow:none; }
 :root[data-theme="light"] .brand-mark { background:linear-gradient(145deg,#b9e8fa,#258ebc); color:#fff; box-shadow:0 4px 12px rgba(42,145,190,.15); }
 :root[data-theme="light"] .nav-link { color:#5b7488; }
 :root[data-theme="light"] .nav-link:hover,:root[data-theme="light"] .nav-link-active { color:#126b96; background:#e7f4fa; box-shadow:none; }
