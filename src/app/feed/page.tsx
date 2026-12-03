@@ -1,6 +1,7 @@
 import { SiteHeader } from '../../components/site-header';
 import { SiteFooter } from '../../components/site-footer';
 import Link from 'next/link';
+import { PreviewFeed } from '../../components/feed/preview-feed';
 
 const categories = [
   { number: '01', title: 'Articles', description: 'Ideas, tutorials, and practical guides to deepen your skills.', tag: 'Learning', icon: 'Aa' },
@@ -20,11 +21,7 @@ export default function FeedPage() {
         <div className="intro-title-row"><div><h1 id="page-title">Opportunity <span className="heading-accent">feed.</span></h1><p className="hero-copy">Useful knowledge, career moves, and tools for your developer journey.</p></div><span className="availability-pill"><span className="status-dot status-dot-muted" /> Content integration pending</span></div>
       </section>
 
-      <section className="feed-status-panel" aria-live="polite">
-        <div className="status-symbol" aria-hidden="true">⌁</div>
-        <div className="feed-status-copy"><strong>Your feed is being connected.</strong><p>Live articles, job listings, and products will appear here once the approved notodoescodigo.com content source is configured. Nothing below is presented as live content.</p></div>
-        <span className="status-tag">Not connected</span>
-      </section>
+      <PreviewFeed />
 
       <section className="section-block feed-section" aria-labelledby="categories-heading">
         <div className="section-heading"><div><p className="eyebrow">EXPLORE BY TYPE</p><h2 id="categories-heading">What are you looking for?</h2></div><span className="section-note">3 content areas</span></div>
