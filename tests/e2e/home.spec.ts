@@ -35,7 +35,7 @@ test('profile avatar can be uploaded, previewed and saved locally', async ({ pag
   await page.getByRole('button', { name: 'Save on this device' }).click();
   await expect(page.getByRole('status')).toContainText('Profile and avatar saved in this browser.');
   const savedAvatar = await page.locator('.profile-preview .profile-avatar img').getAttribute('src');
-  expect(savedAvatar).toMatch(/^data:image\\/png;base64,/);
+  expect(savedAvatar).toMatch(/^data:image\/png;base64,/);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('.profile-preview .profile-avatar img')).toBeVisible();
