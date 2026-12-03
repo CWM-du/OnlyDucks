@@ -31,11 +31,13 @@ export default function AgentPage() {
   const [completed, setCompleted] = useState<string[]>([]);
   const [approved, setApproved] = useState(false);
   const [message, setMessage] = useState('Tell me what you want to learn or achieve. I’ll turn it into a plan you can review and refine before taking action.');
+  const [lastUserMessage, setLastUserMessage] = useState('');
 
   function createPlan(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!prompt.trim()) return;
     setBlueprint(demoAgentAdapter.createBlueprint(prompt));
+    setLastUserMessage(prompt.trim());
     setCompleted([]);
     setApproved(false);
     setMessage(mode === 'chat'
@@ -47,6 +49,7 @@ export default function AgentPage() {
     event.preventDefault();
     if (!blueprint || !refinement.trim()) return;
     setBlueprint(demoAgentAdapter.refineBlueprint(blueprint, refinement));
+    setLastUserMessage(refinement.trim());
     setMessage('I’ve applied that direction to the draft. You can keep refining it or approve this preview.');
     setRefinement('');
     setApproved(false);
@@ -56,6 +59,7 @@ export default function AgentPage() {
     setPrompt('');
     setRefinement('');
     setBlueprint(null);
+    setLastUserMessage('');
     setCompleted([]);
     setApproved(false);
     setMessage('Tell me what you want to learn or achieve. I’ll turn it into a plan you can review and refine before taking action.');
@@ -75,8 +79,8 @@ export default function AgentPage() {
               <p className="hero-copy">Describe the outcome you want. The agent drafts a blueprint, works through revisions with you, and keeps the next steps visible.</p>
             </div>
             <div className="agent-mode-switch" role="group" aria-label="Agent mode">
-              <button type="button" className={mode === 'chat' ? 'agent-mode active' : 'agent-mode'} onClick={() => setMode('chat')}>Chat to plan</button>
-              <button type="button" className={mode === 'build' ? 'agent-mode active' : 'agent-mode'} onClick={() => setMode('build')}>Build preview</button>
+              <button type="button" className={mode === 'chat' ? 'agent-mode active' : 'agent-mode'} aria-pressed={mode === 'chat'} onClick={() => setMode('chat')}>Chat to plan</button>
+              <button type="button" className={mode === 'build' ? 'agent-mode active' : 'agent-mode'} aria-pressed={mode === 'build'} onClick={() => setMode('build')}>Build preview</button>
             </div>
           </div>
 
@@ -102,10 +106,10 @@ export default function AgentPage() {
                   <span className="agent-message-label">AGENT</span>
                   <p>{message}</p>
                 </div>
-                {blueprint && (
+                {lastUserMessage && (
                   <div className="agent-message agent-message-user">
                     <span className="agent-message-label">YOU</span>
-                    <p>{prompt}</p>
+                    <p>{lastUserMessage}</p>
                   </div>
                 )}
               </div>

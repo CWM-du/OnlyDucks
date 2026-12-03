@@ -133,7 +133,7 @@ export default function ProfilePage() {
             <div><input id="avatarUpload" className="form-control" type="file" accept="image/png,image/jpeg,image/webp" onChange={updateAvatar} /><small>{t('avatarHelp')}</small></div>
           </div>
           <label className="field-label" htmlFor="displayName">{t('displayName')}</label>
-          <input id="displayName" className="form-control" value={profile.displayName} onChange={(e) => update('displayName', e.target.value)} maxLength={60} placeholder={t('displayNamePlaceholder')} />
+          <input id="displayName" className="form-control" autoComplete="name" required value={profile.displayName} onChange={(e) => update('displayName', e.target.value)} maxLength={60} placeholder={t('displayNamePlaceholder')} />
           <label className="field-label" htmlFor="role">{t('role')}</label>
           <input id="role" className="form-control" value={profile.role} onChange={(e) => update('role', e.target.value)} maxLength={80} placeholder={t('rolePlaceholder')} />
           <label className="field-label" htmlFor="level">{t('experience')}</label>
