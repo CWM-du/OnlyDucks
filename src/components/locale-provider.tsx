@@ -236,13 +236,14 @@ function translateInterfaceString(value: string, locale: Locale): string {
 function translateTree(node: ReactNode, locale: Locale): ReactNode {
   if (typeof node === "string") return translateInterfaceString(node, locale);
   if (Array.isArray(node)) return node.map((child) => translateTree(child, locale));
-  if (!isValidElement(node)) return node;
-  const props = { ...node.props } as Record<string, unknown>;
+  if (!isValidElement<Record<string, unknown>>(node)) return node;
+  const props: Record<string, unknown> = { ...node.props };
   for (const key of ["aria-label", "aria-description", "aria-valuetext", "alt", "placeholder", "title"]) {
-    if (typeof props[key] === "string") props[key] = translateInterfaceString(props[key] as string, locale);
+    const value = props[key];
+    if (typeof value === "string") props[key] = translateInterfaceString(value, locale);
   }
   if (props.children !== undefined) props.children = translateTree(props.children as ReactNode, locale);
-  return cloneElement(node, props as never);
+  return cloneElement(node, props);
 }
 export function LocalizedContent({ children }: { children: ReactNode }) {
   const { locale } = useLocale();
