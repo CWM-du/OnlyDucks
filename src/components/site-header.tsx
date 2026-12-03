@@ -21,10 +21,10 @@ const localeOptions: { value: Locale; flag: string }[] = [
 ];
 
 export function LocaleFlagPicker() {
-  const { locale, setLocale } = useLocale();
+  const { locale, setLocale, t } = useLocale();
   const selected = localeOptions.find((option) => option.value === locale) ?? localeOptions[0];
   return (
-    <label className="locale-picker" aria-label="Cambiar idioma">
+    <label className="locale-picker" aria-label={t("language")}>
       <span className="locale-flag" aria-hidden="true">{selected.flag}</span>
       <select aria-label="Cambiar idioma" title={selected.flag} value={locale} onChange={(event) => setLocale(event.target.value as Locale)}>
         {localeOptions.map((option) => <option key={option.value} value={option.value}>{option.flag}</option>)}
