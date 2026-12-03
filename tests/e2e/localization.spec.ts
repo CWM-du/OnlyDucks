@@ -20,7 +20,7 @@ test('language selection persists and stays consistent across welcome and roadma
   await page.goto('/welcome');
 
   for (const locale of locales) {
-    const picker = page.getByRole('combobox', { name: 'Cambiar idioma' });
+    const picker = page.locator('.locale-picker select');
     await picker.selectOption(locale.code);
     await expect(page.locator('html')).toHaveAttribute('lang', locale.code);
     await expect(page.getByText(locale.welcome, { exact: true })).toBeVisible();
